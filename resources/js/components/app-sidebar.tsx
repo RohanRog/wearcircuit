@@ -68,7 +68,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent className="px-2 py-5">
-                <div className="px-3 pb-3 text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="px-3 pb-3 text-[10px] font-black tracking-[0.18em] text-muted-foreground uppercase">
                     YOUR MARKETPLACE
                 </div>
 

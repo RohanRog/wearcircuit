@@ -1,4 +1,3 @@
-
 import { Head, Link } from '@inertiajs/react';
 import { useEffect, useMemo, useState } from 'react';
 
@@ -75,7 +74,9 @@ export default function CartPage() {
     const [ready, setReady] = useState(false);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
-    const [confirmation, setConfirmation] = useState<CheckoutResult | null>(null);
+    const [confirmation, setConfirmation] = useState<CheckoutResult | null>(
+        null,
+    );
     const [copiedCode, setCopiedCode] = useState('');
     const [checkoutStep, setCheckoutStep] = useState<CheckoutStep>('cart');
 
@@ -96,24 +97,29 @@ export default function CartPage() {
     );
 
     const total = useMemo(
-        () => items.reduce(
-            (sum, item) => sum + Number(item.unit_price) * item.quantity,
-            0,
-        ),
+        () =>
+            items.reduce(
+                (sum, item) => sum + Number(item.unit_price) * item.quantity,
+                0,
+            ),
         [items],
     );
 
     const currency = items[0]?.currency ?? 'EUR';
 
     function updateQuantity(offerId: number, quantity: number) {
-        setItems((current) => current.map((item) =>
-            item.offer_id === offerId ? { ...item, quantity } : item,
-        ));
+        setItems((current) =>
+            current.map((item) =>
+                item.offer_id === offerId ? { ...item, quantity } : item,
+            ),
+        );
         setError('');
     }
 
     function removeItem(offerId: number) {
-        setItems((current) => current.filter((item) => item.offer_id !== offerId));
+        setItems((current) =>
+            current.filter((item) => item.offer_id !== offerId),
+        );
         setError('');
     }
 
@@ -145,9 +151,10 @@ export default function CartPage() {
         setLoading(true);
 
         try {
-            const csrfToken = document
-                .querySelector<HTMLMetaElement>('meta[name="csrf-token"]')
-                ?.getAttribute('content') ?? '';
+            const csrfToken =
+                document
+                    .querySelector<HTMLMetaElement>('meta[name="csrf-token"]')
+                    ?.getAttribute('content') ?? '';
 
             const response = await fetch('/checkout', {
                 method: 'POST',
@@ -182,13 +189,15 @@ export default function CartPage() {
 
             if (!response.ok) {
                 const validationErrors = data.errors
-                    ? Object.values(data.errors as Record<string, string[]>).flat()
+                    ? Object.values(
+                          data.errors as Record<string, string[]>,
+                      ).flat()
                     : [];
 
                 setError(
                     validationErrors[0] ||
-                    data.message ||
-                    'Checkout failed. Please try again.',
+                        data.message ||
+                        'Checkout failed. Please try again.',
                 );
                 return;
             }
@@ -228,7 +237,8 @@ export default function CartPage() {
                             </span>
 
                             <span className="text-xl font-black tracking-tight text-foreground">
-                                WEAR<span className="text-[#315CFF]">CIRCUIT</span>
+                                WEAR
+                                <span className="text-[#315CFF]">CIRCUIT</span>
                             </span>
                         </Link>
 
@@ -259,7 +269,7 @@ export default function CartPage() {
                                     ✓
                                 </div>
 
-                                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#24C8D6]">
+                                <p className="text-xs font-black tracking-[0.2em] text-[#24C8D6] uppercase">
                                     ORDER CONFIRMED
                                 </p>
 
@@ -289,7 +299,10 @@ export default function CartPage() {
 
                                         <p className="mt-2 text-2xl font-black text-[#CEFA55]">
                                             {formatPrice(
-                                                Number(confirmation.order.total_amount),
+                                                Number(
+                                                    confirmation.order
+                                                        .total_amount,
+                                                ),
                                                 confirmation.order.currency,
                                             )}
                                         </p>
@@ -302,8 +315,11 @@ export default function CartPage() {
                                             DEMO ORDER REFERENCE
                                         </p>
 
-                                        <p className="mt-2 break-all font-mono text-sm font-bold">
-                                            {confirmation.order.payment_reference}
+                                        <p className="mt-2 font-mono text-sm font-bold break-all">
+                                            {
+                                                confirmation.order
+                                                    .payment_reference
+                                            }
                                         </p>
                                     </div>
                                 )}
@@ -312,7 +328,7 @@ export default function CartPage() {
                             {/* Digital delivery */}
                             <div className="rounded-[2rem] border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-8">
                                 <div className="mb-6">
-                                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#315CFF]">
+                                    <p className="text-xs font-black tracking-[0.18em] text-[#315CFF] uppercase">
                                         YOUR DIGITAL DELIVERY
                                     </p>
 
@@ -334,7 +350,8 @@ export default function CartPage() {
                                                     </h3>
 
                                                     <p className="mt-1 text-sm text-muted-foreground">
-                                                        Sold by {item.seller_name}
+                                                        Sold by{' '}
+                                                        {item.seller_name}
                                                     </p>
                                                 </div>
 
@@ -344,16 +361,21 @@ export default function CartPage() {
                                             </div>
 
                                             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#151A32] p-4">
-                                                <code className="break-all font-mono text-base font-bold tracking-wide text-[#CEFA55]">
+                                                <code className="font-mono text-base font-bold tracking-wide break-all text-[#CEFA55]">
                                                     {item.activation_code}
                                                 </code>
 
                                                 <button
                                                     type="button"
-                                                    onClick={() => copyCode(item.activation_code)}
+                                                    onClick={() =>
+                                                        copyCode(
+                                                            item.activation_code,
+                                                        )
+                                                    }
                                                     className="rounded-lg bg-[#CEFA55] px-4 py-2 text-sm font-bold text-[#151A32] transition hover:bg-[#BCEB3D]"
                                                 >
-                                                    {copiedCode === item.activation_code
+                                                    {copiedCode ===
+                                                    item.activation_code
                                                         ? 'Copied'
                                                         : 'Copy code'}
                                                 </button>
@@ -363,7 +385,10 @@ export default function CartPage() {
                                 </div>
 
                                 <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-6 text-amber-800 dark:text-amber-200">
-                                    This is a demonstration checkout. No real payment was processed, and these generated activation codes are not genuine product licences.
+                                    This is a demonstration checkout. No real
+                                    payment was processed, and these generated
+                                    activation codes are not genuine product
+                                    licences.
                                 </div>
 
                                 <div className="mt-7 flex flex-wrap gap-3">
@@ -387,7 +412,7 @@ export default function CartPage() {
                         <>
                             {/* Cart / checkout heading */}
                             <div className="mb-8">
-                                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#315CFF]">
+                                <p className="text-xs font-black tracking-[0.2em] text-[#315CFF] uppercase">
                                     {checkoutStep === 'cart'
                                         ? 'YOUR SELECTION'
                                         : 'FINAL CHECK'}
@@ -464,7 +489,7 @@ export default function CartPage() {
                                 <section className="overflow-hidden rounded-[2rem] border border-border bg-card text-card-foreground shadow-sm">
                                     <div className="grid items-center gap-8 p-8 sm:p-12 md:grid-cols-[1fr_260px]">
                                         <div>
-                                            <p className="text-xs font-black uppercase tracking-[0.2em] text-[#315CFF]">
+                                            <p className="text-xs font-black tracking-[0.2em] text-[#315CFF] uppercase">
                                                 NOTHING IN THE CART — YET
                                             </p>
 
@@ -473,7 +498,10 @@ export default function CartPage() {
                                             </h2>
 
                                             <p className="mt-3 max-w-lg leading-7 text-muted-foreground">
-                                                Explore wearable-compatible content, training plans and digital fitness products from different sellers.
+                                                Explore wearable-compatible
+                                                content, training plans and
+                                                digital fitness products from
+                                                different sellers.
                                             </p>
 
                                             <Link
@@ -543,7 +571,7 @@ export default function CartPage() {
                                         <div className="rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-7">
                                             <div className="mb-6 flex items-center justify-between gap-3">
                                                 <div>
-                                                    <p className="text-xs font-black uppercase tracking-[0.18em] text-[#315CFF]">
+                                                    <p className="text-xs font-black tracking-[0.18em] text-[#315CFF] uppercase">
                                                         ORDER DETAILS
                                                     </p>
 
@@ -553,7 +581,8 @@ export default function CartPage() {
                                                 </div>
 
                                                 <span className="rounded-full bg-muted px-3 py-1.5 text-xs font-bold text-muted-foreground">
-                                                    {itemCount} item{itemCount === 1 ? '' : 's'}
+                                                    {itemCount} item
+                                                    {itemCount === 1 ? '' : 's'}
                                                 </span>
                                             </div>
 
@@ -565,24 +594,36 @@ export default function CartPage() {
                                                     >
                                                         <div className="min-w-0">
                                                             <h3 className="font-bold text-foreground">
-                                                                {item.product_name}
+                                                                {
+                                                                    item.product_name
+                                                                }
                                                             </h3>
 
                                                             <p className="mt-1 text-sm text-muted-foreground">
-                                                                Sold by {item.seller_name}
+                                                                Sold by{' '}
+                                                                {
+                                                                    item.seller_name
+                                                                }
                                                             </p>
 
                                                             <p className="mt-2 text-sm text-muted-foreground">
                                                                 {formatPrice(
-                                                                    Number(item.unit_price),
+                                                                    Number(
+                                                                        item.unit_price,
+                                                                    ),
                                                                     item.currency,
-                                                                )} × {item.quantity}
+                                                                )}{' '}
+                                                                ×{' '}
+                                                                {item.quantity}
                                                             </p>
                                                         </div>
 
                                                         <p className="text-lg font-black text-foreground">
                                                             {formatPrice(
-                                                                Number(item.unit_price) * item.quantity,
+                                                                Number(
+                                                                    item.unit_price,
+                                                                ) *
+                                                                    item.quantity,
                                                                 item.currency,
                                                             )}
                                                         </p>
@@ -601,7 +642,7 @@ export default function CartPage() {
 
                                         {/* Payment method information */}
                                         <div className="rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-7">
-                                            <p className="text-xs font-black uppercase tracking-[0.18em] text-[#315CFF]">
+                                            <p className="text-xs font-black tracking-[0.18em] text-[#315CFF] uppercase">
                                                 PAYMENT METHOD
                                             </p>
 
@@ -620,7 +661,9 @@ export default function CartPage() {
                                                     </p>
 
                                                     <p className="mt-1 text-sm text-muted-foreground">
-                                                        No card details or external payment required
+                                                        No card details or
+                                                        external payment
+                                                        required
                                                     </p>
                                                 </div>
 
@@ -630,7 +673,12 @@ export default function CartPage() {
                                             </div>
 
                                             <p className="mt-4 text-sm leading-6 text-muted-foreground">
-                                                This marketplace uses a simulated checkout for demonstration purposes. Selecting Place order will create a demo order and generate sample digital activation codes.
+                                                This marketplace uses a
+                                                simulated checkout for
+                                                demonstration purposes.
+                                                Selecting Place order will
+                                                create a demo order and generate
+                                                sample digital activation codes.
                                             </p>
                                         </div>
 
@@ -647,7 +695,12 @@ export default function CartPage() {
                                                     </h2>
 
                                                     <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                                                        Your generated activation codes will be displayed after successful order processing and saved in your order history.
+                                                        Your generated
+                                                        activation codes will be
+                                                        displayed after
+                                                        successful order
+                                                        processing and saved in
+                                                        your order history.
                                                     </p>
                                                 </div>
                                             </div>
@@ -656,7 +709,7 @@ export default function CartPage() {
 
                                     {/* Final order summary */}
                                     <aside className="sticky top-6 rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-7">
-                                        <p className="text-xs font-black uppercase tracking-[0.18em] text-[#315CFF]">
+                                        <p className="text-xs font-black tracking-[0.18em] text-[#315CFF] uppercase">
                                             FINAL SUMMARY
                                         </p>
 
@@ -669,7 +722,10 @@ export default function CartPage() {
                                                 <span>Items ({itemCount})</span>
 
                                                 <span className="font-bold text-foreground">
-                                                    {formatPrice(total, currency)}
+                                                    {formatPrice(
+                                                        total,
+                                                        currency,
+                                                    )}
                                                 </span>
                                             </div>
 
@@ -696,14 +752,19 @@ export default function CartPage() {
                                                     </span>
 
                                                     <span className="text-3xl font-black tracking-tight">
-                                                        {formatPrice(total, currency)}
+                                                        {formatPrice(
+                                                            total,
+                                                            currency,
+                                                        )}
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div className="mt-6 rounded-2xl bg-emerald-500/10 p-4 text-xs leading-5 text-emerald-700 dark:text-emerald-300">
-                                            Prices and stock will be checked again by the server when you place the order.
+                                            Prices and stock will be checked
+                                            again by the server when you place
+                                            the order.
                                         </div>
 
                                         {error && (
@@ -726,7 +787,9 @@ export default function CartPage() {
                                         <button
                                             type="button"
                                             onClick={placeOrder}
-                                            disabled={loading || items.length === 0}
+                                            disabled={
+                                                loading || items.length === 0
+                                            }
                                             className="mt-6 w-full rounded-xl bg-[#315CFF] px-5 py-4 font-black text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-[#2349DC] disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             {loading
@@ -746,7 +809,8 @@ export default function CartPage() {
                                         </button>
 
                                         <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">
-                                            Demo checkout only. No real payment is processed.
+                                            Demo checkout only. No real payment
+                                            is processed.
                                         </p>
                                     </aside>
                                 </div>
@@ -822,7 +886,7 @@ export default function CartPage() {
                                                     </div>
 
                                                     <div className="min-w-0 flex-1">
-                                                        <p className="text-xs font-black uppercase tracking-[0.15em] text-[#315CFF]">
+                                                        <p className="text-xs font-black tracking-[0.15em] text-[#315CFF] uppercase">
                                                             DIGITAL PRODUCT
                                                         </p>
 
@@ -831,12 +895,15 @@ export default function CartPage() {
                                                         </h3>
 
                                                         <p className="mt-1 text-sm text-muted-foreground">
-                                                            Seller: {item.seller_name}
+                                                            Seller:{' '}
+                                                            {item.seller_name}
                                                         </p>
 
                                                         <p className="mt-3 text-lg font-black">
                                                             {formatPrice(
-                                                                Number(item.unit_price),
+                                                                Number(
+                                                                    item.unit_price,
+                                                                ),
                                                                 item.currency,
                                                             )}
                                                         </p>
@@ -845,34 +912,62 @@ export default function CartPage() {
                                                     <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end">
                                                         <label className="flex items-center gap-3 text-sm font-semibold text-muted-foreground">
                                                             Qty
-
                                                             <select
-                                                                value={item.quantity}
-                                                                onChange={(event) =>
+                                                                value={
+                                                                    item.quantity
+                                                                }
+                                                                onChange={(
+                                                                    event,
+                                                                ) =>
                                                                     updateQuantity(
                                                                         item.offer_id,
-                                                                        Number(event.target.value),
+                                                                        Number(
+                                                                            event
+                                                                                .target
+                                                                                .value,
+                                                                        ),
                                                                     )
                                                                 }
                                                                 className="rounded-xl border border-input bg-background px-3 py-2.5 font-bold text-foreground outline-none focus:border-[#315CFF] focus:ring-2 focus:ring-[#315CFF]/20"
                                                             >
                                                                 {Array.from(
-                                                                    { length: 10 },
-                                                                    (_, index) => index + 1,
-                                                                ).map((quantity) => (
-                                                                    <option
-                                                                        key={quantity}
-                                                                        value={quantity}
-                                                                    >
-                                                                        {quantity}
-                                                                    </option>
-                                                                ))}
+                                                                    {
+                                                                        length: 10,
+                                                                    },
+                                                                    (
+                                                                        _,
+                                                                        index,
+                                                                    ) =>
+                                                                        index +
+                                                                        1,
+                                                                ).map(
+                                                                    (
+                                                                        quantity,
+                                                                    ) => (
+                                                                        <option
+                                                                            key={
+                                                                                quantity
+                                                                            }
+                                                                            value={
+                                                                                quantity
+                                                                            }
+                                                                        >
+                                                                            {
+                                                                                quantity
+                                                                            }
+                                                                        </option>
+                                                                    ),
+                                                                )}
                                                             </select>
                                                         </label>
 
                                                         <button
                                                             type="button"
-                                                            onClick={() => removeItem(item.offer_id)}
+                                                            onClick={() =>
+                                                                removeItem(
+                                                                    item.offer_id,
+                                                                )
+                                                            }
                                                             className="text-sm font-bold text-destructive transition hover:opacity-80"
                                                         >
                                                             Remove
@@ -885,7 +980,7 @@ export default function CartPage() {
 
                                     {/* Order summary */}
                                     <aside className="sticky top-6 rounded-3xl border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-7">
-                                        <p className="text-xs font-black uppercase tracking-[0.18em] text-[#315CFF]">
+                                        <p className="text-xs font-black tracking-[0.18em] text-[#315CFF] uppercase">
                                             ORDER SUMMARY
                                         </p>
 
@@ -917,14 +1012,19 @@ export default function CartPage() {
                                                     </span>
 
                                                     <span className="text-3xl font-black tracking-tight">
-                                                        {formatPrice(total, currency)}
+                                                        {formatPrice(
+                                                            total,
+                                                            currency,
+                                                        )}
                                                     </span>
                                                 </div>
                                             </div>
                                         </div>
 
                                         <div className="mt-6 rounded-2xl bg-emerald-500/10 p-4 text-xs leading-5 text-emerald-700 dark:text-emerald-300">
-                                            Final prices and stock are rechecked by the server before the order is created.
+                                            Final prices and stock are rechecked
+                                            by the server before the order is
+                                            created.
                                         </div>
 
                                         {error && (
@@ -947,7 +1047,9 @@ export default function CartPage() {
                                         <button
                                             type="button"
                                             onClick={continueToCheckout}
-                                            disabled={loading || items.length === 0}
+                                            disabled={
+                                                loading || items.length === 0
+                                            }
                                             className="mt-6 w-full rounded-xl bg-[#315CFF] px-5 py-4 font-black text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-[#2349DC] disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             Continue to checkout
@@ -955,7 +1057,8 @@ export default function CartPage() {
                                         </button>
 
                                         <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">
-                                            Review your order before placing it. Demo checkout only.
+                                            Review your order before placing it.
+                                            Demo checkout only.
                                         </p>
                                     </aside>
                                 </div>

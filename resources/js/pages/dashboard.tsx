@@ -7,20 +7,17 @@ export default function Dashboard() {
             <Head title="Dashboard | WEARCIRCUIT" />
 
             <main className="min-h-screen space-y-8 bg-[#F4F6FC] p-4 text-[#151A32] sm:p-6 lg:p-8">
-
                 {/* Welcome banner */}
                 <section className="relative overflow-hidden rounded-3xl bg-[#151A32] p-7 text-white sm:p-10">
-
-                    <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-[#315CFF]/40 blur-[90px]" />
-                    <div className="absolute -bottom-28 right-40 h-64 w-64 rounded-full bg-[#24C8D6]/20 blur-[80px]" />
+                    <div className="absolute -top-20 -right-20 h-72 w-72 rounded-full bg-[#315CFF]/40 blur-[90px]" />
+                    <div className="absolute right-40 -bottom-28 h-64 w-64 rounded-full bg-[#24C8D6]/20 blur-[80px]" />
 
                     <div className="relative z-10 max-w-2xl">
-
                         <span className="inline-flex items-center gap-2 rounded-full border border-[#24C8D6]/30 bg-[#24C8D6]/10 px-4 py-2 text-xs font-bold tracking-widest text-[#24C8D6]">
                             WEARCIRCUIT MEMBER AREA
                         </span>
 
-                        <h1 className="mt-7 text-3xl font-black leading-tight sm:text-5xl">
+                        <h1 className="mt-7 text-3xl leading-tight font-black sm:text-5xl">
                             Your wearable world,
                             <span className="block text-[#24C8D6]">
                                 all in one place.
@@ -34,7 +31,6 @@ export default function Dashboard() {
                         </p>
 
                         <div className="mt-8 flex flex-wrap gap-3">
-
                             <Link
                                 href="/#store"
                                 className="rounded-xl bg-[#CEFA55] px-6 py-3.5 text-sm font-black text-[#151A32] transition hover:bg-[#DFFF87]"
@@ -48,12 +44,11 @@ export default function Dashboard() {
                             >
                                 View my orders
                             </Link>
-
                         </div>
                     </div>
 
                     {/* Decorative smartwatch */}
-                    <div className="relative z-10 mt-10 flex justify-center lg:absolute lg:bottom-5 lg:right-16 lg:mt-0 lg:justify-end">
+                    <div className="relative z-10 mt-10 flex justify-center lg:absolute lg:right-16 lg:bottom-5 lg:mt-0 lg:justify-end">
                         <div className="flex h-36 w-36 items-center justify-center rounded-[38px] border-[8px] border-[#A5B6DA] bg-gradient-to-br from-[#315CFF] to-[#132454] shadow-2xl shadow-blue-500/30 sm:h-48 sm:w-48">
                             <div className="text-center">
                                 <p className="text-3xl font-black text-[#CEFA55] sm:text-4xl">
@@ -72,13 +67,12 @@ export default function Dashboard() {
                             </div>
                         </div>
                     </div>
-
                 </section>
 
                 {/* Quick access */}
                 <section>
                     <div className="mb-5">
-                        <p className="text-xs font-black uppercase tracking-widest text-[#315CFF]">
+                        <p className="text-xs font-black tracking-widest text-[#315CFF] uppercase">
                             YOUR ACCOUNT
                         </p>
 
@@ -93,7 +87,6 @@ export default function Dashboard() {
                     </div>
 
                     <div className="grid gap-5 md:grid-cols-3">
-
                         {/* Marketplace */}
                         <Link
                             href="/#store"
@@ -108,8 +101,8 @@ export default function Dashboard() {
                             </h3>
 
                             <p className="mt-2 text-sm leading-6 text-slate-500">
-                                Discover digital fitness programmes,
-                                smartwatch content and other products.
+                                Discover digital fitness programmes, smartwatch
+                                content and other products.
                             </p>
 
                             <p className="mt-5 text-sm font-bold text-[#315CFF]">
@@ -131,8 +124,8 @@ export default function Dashboard() {
                             </h3>
 
                             <p className="mt-2 text-sm leading-6 text-slate-500">
-                                Review your purchase history, order details
-                                and digital activation codes.
+                                Review your purchase history, order details and
+                                digital activation codes.
                             </p>
 
                             <p className="mt-5 text-sm font-bold text-[#159BA9]">
@@ -154,25 +147,22 @@ export default function Dashboard() {
                             </h3>
 
                             <p className="mt-2 text-sm leading-6 text-slate-500">
-                                Review your selected products, seller offers
-                                and checkout summary.
+                                Review your selected products, seller offers and
+                                checkout summary.
                             </p>
 
                             <p className="mt-5 text-sm font-bold text-[#526F13]">
                                 Open cart →
                             </p>
                         </Link>
-
                     </div>
                 </section>
 
                 {/* Compatibility feature */}
                 <section className="overflow-hidden rounded-2xl border border-[#315CFF]/10 bg-white shadow-sm">
-
                     <div className="grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto]">
-
                         <div>
-                            <span className="text-xs font-black uppercase tracking-widest text-[#315CFF]">
+                            <span className="text-xs font-black tracking-widest text-[#315CFF] uppercase">
                                 WEARCIRCUIT SMART MATCH
                             </span>
 
@@ -182,8 +172,8 @@ export default function Dashboard() {
 
                             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500">
                                 Explore wearable compatibility information
-                                across Amazfit, Garmin, Huawei, Xiaomi and
-                                Apple devices before choosing a product.
+                                across Amazfit, Garmin, Huawei, Xiaomi and Apple
+                                devices before choosing a product.
                             </p>
 
                             <Link
@@ -195,8 +185,13 @@ export default function Dashboard() {
                         </div>
 
                         <div className="flex flex-wrap justify-center gap-3 lg:max-w-64">
-
-                            {['Amazfit', 'Garmin', 'Huawei', 'Xiaomi', 'Apple'].map((brand) => (
+                            {[
+                                'Amazfit',
+                                'Garmin',
+                                'Huawei',
+                                'Xiaomi',
+                                'Apple',
+                            ].map((brand) => (
                                 <span
                                     key={brand}
                                     className="rounded-xl border border-slate-200 bg-[#F4F6FC] px-4 py-3 text-sm font-bold text-[#151A32]"
@@ -204,19 +199,15 @@ export default function Dashboard() {
                                     {brand}
                                 </span>
                             ))}
-
                         </div>
-
                     </div>
                 </section>
 
                 {/* Recent activity shortcut */}
                 <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-
                     <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-
                         <div>
-                            <p className="text-xs font-black uppercase tracking-widest text-[#315CFF]">
+                            <p className="text-xs font-black tracking-widest text-[#315CFF] uppercase">
                                 PURCHASE HISTORY
                             </p>
 
@@ -226,8 +217,8 @@ export default function Dashboard() {
 
                             <p className="mt-2 text-sm text-slate-500">
                                 Your completed purchases and generated
-                                demonstration activation codes are available
-                                in your order history.
+                                demonstration activation codes are available in
+                                your order history.
                             </p>
                         </div>
 
@@ -237,13 +228,11 @@ export default function Dashboard() {
                         >
                             Open My Orders →
                         </Link>
-
                     </div>
                 </section>
 
                 {/* Footer */}
                 <footer className="flex flex-col justify-between gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:items-center">
-
                     <div>
                         <p className="font-black tracking-tight">
                             WEAR<span className="text-[#315CFF]">CIRCUIT</span>
@@ -260,9 +249,7 @@ export default function Dashboard() {
                     >
                         Account dashboard
                     </Link>
-
                 </footer>
-
             </main>
         </>
     );

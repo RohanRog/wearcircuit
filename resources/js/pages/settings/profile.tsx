@@ -33,7 +33,7 @@ export default function Profile({
             <div className="space-y-8 text-foreground">
                 {/* Page heading */}
                 <div>
-                    <p className="text-xs font-black uppercase tracking-widest text-[#315CFF]">
+                    <p className="text-xs font-black tracking-widest text-[#315CFF] uppercase">
                         PERSONAL INFORMATION
                     </p>
 
@@ -42,8 +42,8 @@ export default function Profile({
                     </h2>
 
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                        Manage your name and email address associated with
-                        your WEARCIRCUIT account.
+                        Manage your name and email address associated with your
+                        WEARCIRCUIT account.
                     </p>
                 </div>
 
@@ -131,9 +131,8 @@ export default function Profile({
 
                                             <p className="mt-1 text-sm leading-6 text-amber-700/90 dark:text-amber-200/90">
                                                 Your email has not been
-                                                verified. You can continue
-                                                using the demonstration
-                                                marketplace.
+                                                verified. You can continue using
+                                                the demonstration marketplace.
                                             </p>
 
                                             <Link
@@ -147,8 +146,8 @@ export default function Profile({
                                             {status ===
                                                 'verification-link-sent' && (
                                                 <p className="mt-3 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
-                                                    A new verification link
-                                                    has been requested.
+                                                    A new verification link has
+                                                    been requested.
                                                 </p>
                                             )}
                                         </div>

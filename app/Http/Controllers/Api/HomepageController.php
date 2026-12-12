@@ -82,15 +82,15 @@ class HomepageController extends Controller
         $allowedSortColumns = ['popularity', 'created_at'];
 
         if (
-            !in_array($flag, $allowedFlags, true) ||
-            !in_array($sortColumn, $allowedSortColumns, true)
+            ! in_array($flag, $allowedFlags, true) ||
+            ! in_array($sortColumn, $allowedSortColumns, true)
         ) {
             abort(400, 'Invalid homepage product configuration.');
         }
 
         $products = DB::table('products')
             ->where('products.is_active', true)
-            ->where('products.' . $flag, true)
+            ->where('products.'.$flag, true)
             ->select('products.*')
             ->addSelect([
                 'starting_price' => DB::table('offers as price_offers')
@@ -98,7 +98,7 @@ class HomepageController extends Controller
                     ->whereColumn('price_offers.product_id', 'products.id')
                     ->where('price_offers.is_active', true),
             ])
-            ->orderByDesc('products.' . $sortColumn)
+            ->orderByDesc('products.'.$sortColumn)
             ->limit(8)
             ->get();
 

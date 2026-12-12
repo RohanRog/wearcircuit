@@ -10,25 +10,30 @@ export default function AuthSimpleLayout({
     return (
         <main className="relative min-h-svh overflow-hidden bg-background px-4 py-8 text-foreground sm:px-8">
             {/* Background decoration */}
-            <div className="pointer-events-none absolute -left-40 -top-32 h-96 w-96 rounded-full bg-[#315CFF]/10 blur-[100px]" />
-            <div className="pointer-events-none absolute -bottom-40 -right-32 h-96 w-96 rounded-full bg-[#24C8D6]/15 blur-[100px]" />
+            <div className="pointer-events-none absolute -top-32 -left-40 h-96 w-96 rounded-full bg-[#315CFF]/10 blur-[100px]" />
+            <div className="pointer-events-none absolute -right-32 -bottom-40 h-96 w-96 rounded-full bg-[#24C8D6]/15 blur-[100px]" />
 
             <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-6xl items-center">
                 <div className="grid w-full overflow-hidden rounded-[30px] border border-border bg-card shadow-[0_25px_80px_rgba(21,26,50,0.12)] lg:grid-cols-2">
-
                     {/* Left branding panel */}
                     <section className="relative hidden min-h-[700px] flex-col justify-between overflow-hidden bg-[#151A32] p-10 text-white lg:flex xl:p-14">
-                        <div className="absolute -right-24 -top-20 h-80 w-80 rounded-full bg-[#315CFF]/40 blur-[90px]" />
+                        <div className="absolute -top-20 -right-24 h-80 w-80 rounded-full bg-[#315CFF]/40 blur-[90px]" />
                         <div className="absolute -bottom-20 -left-20 h-80 w-80 rounded-full bg-[#24C8D6]/20 blur-[90px]" />
 
                         <div className="relative z-10">
-                            <Link href={home()} className="inline-flex items-center gap-3">
+                            <Link
+                                href={home()}
+                                className="inline-flex items-center gap-3"
+                            >
                                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#315CFF] text-2xl font-black">
                                     W
                                 </span>
 
                                 <span className="text-2xl font-black tracking-tight">
-                                    WEAR<span className="text-[#24C8D6]">CIRCUIT</span>
+                                    WEAR
+                                    <span className="text-[#24C8D6]">
+                                        CIRCUIT
+                                    </span>
                                 </span>
                             </Link>
 
@@ -37,7 +42,7 @@ export default function AuthSimpleLayout({
                                     THE WEARABLE MARKETPLACE
                                 </span>
 
-                                <h2 className="mt-8 text-5xl font-black leading-[1.12] xl:text-6xl">
+                                <h2 className="mt-8 text-5xl leading-[1.12] font-black xl:text-6xl">
                                     Your tech.
                                     <span className="block text-[#24C8D6]">
                                         Your training.
@@ -97,20 +102,26 @@ export default function AuthSimpleLayout({
                     {/* Right authentication panel */}
                     <section className="flex min-h-[650px] flex-col justify-center bg-card p-7 text-card-foreground sm:p-12 lg:px-14 xl:px-16">
                         <div className="mb-10 flex items-center justify-center lg:hidden">
-                            <Link href={home()} className="flex items-center gap-3">
+                            <Link
+                                href={home()}
+                                className="flex items-center gap-3"
+                            >
                                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#315CFF] text-xl font-black text-white">
                                     W
                                 </span>
 
                                 <span className="text-xl font-black tracking-tight text-foreground">
-                                    WEAR<span className="text-[#315CFF]">CIRCUIT</span>
+                                    WEAR
+                                    <span className="text-[#315CFF]">
+                                        CIRCUIT
+                                    </span>
                                 </span>
                             </Link>
                         </div>
 
                         <div className="mx-auto w-full max-w-md">
                             <div className="mb-9">
-                                <span className="text-xs font-black uppercase tracking-[0.2em] text-[#315CFF]">
+                                <span className="text-xs font-black tracking-[0.2em] text-[#315CFF] uppercase">
                                     WELCOME TO WEARCIRCUIT
                                 </span>
 
@@ -127,7 +138,8 @@ export default function AuthSimpleLayout({
 
                             <div className="mt-10 border-t border-border pt-6 text-center">
                                 <p className="text-xs text-muted-foreground">
-                                    WEARCIRCUIT · Your wearable technology marketplace
+                                    WEARCIRCUIT · Your wearable technology
+                                    marketplace
                                 </p>
                             </div>
                         </div>

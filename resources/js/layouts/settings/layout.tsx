@@ -29,16 +29,14 @@ const sidebarNavItems = [
     },
 ];
 
-export default function SettingsLayout({
-    children,
-}: PropsWithChildren) {
+export default function SettingsLayout({ children }: PropsWithChildren) {
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
     return (
         <main className="min-h-full bg-background p-4 text-foreground sm:p-7 lg:p-9">
             {/* Settings heading */}
             <div className="mb-8">
-                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#315CFF]">
+                <p className="text-xs font-black tracking-[0.2em] text-[#315CFF] uppercase">
                     WEARCIRCUIT ACCOUNT
                 </p>
 

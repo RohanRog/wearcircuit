@@ -1,4 +1,3 @@
-
 # WEARCIRCUIT
 
 **Your tech. Your training. All in sync.**
@@ -10,12 +9,14 @@ The project demonstrates a full-stack marketplace experience, including product 
 ## Features
 
 ### 1. Marketplace Homepage
+
 - Branded WEARCIRCUIT homepage
 - Featured products, trending products and deals
 - Product categories and discovery sections
 - Responsive marketplace interface
 
 ### 2. Product Catalogue and Search
+
 - Product search with typo tolerance
 - Category filtering
 - Wearable brand filtering
@@ -23,18 +24,21 @@ The project demonstrates a full-stack marketplace experience, including product 
 - Individual product detail pages
 
 ### 3. Multiple Sellers
+
 - Multiple seller offers for individual products
 - Seller comparison
 - Offer pricing and availability
 - Seller ratings and reviews
 
 ### 4. Smart Device Compatibility
+
 - Compatibility information by wearable device
 - Amazfit, Garmin, Huawei, Xiaomi and Apple brands
 - Device model information
 - Compatibility-focused product discovery
 
 ### 5. Shopping Cart
+
 - Add products from selected seller offers
 - Persistent browser-based cart
 - Quantity management
@@ -42,6 +46,7 @@ The project demonstrates a full-stack marketplace experience, including product 
 - Automatic order total calculation
 
 ### 6. Checkout and Digital Delivery
+
 - Dedicated checkout review step
 - Final order and price summary
 - Simulated demo payment
@@ -51,6 +56,7 @@ The project demonstrates a full-stack marketplace experience, including product 
 - Order confirmation and digital delivery
 
 ### 7. Customer Accounts
+
 - Customer registration and login
 - Password reset functionality
 - Email verification functionality
@@ -62,15 +68,15 @@ The project demonstrates a full-stack marketplace experience, including product 
 
 ## Technology Stack
 
-| Area | Technologies |
-|---|---|
-| Frontend | React, TypeScript |
-| UI and Styling | Tailwind CSS |
-| Frontend Integration | Inertia.js |
-| Backend | PHP, Laravel 13 |
-| Database | SQLite |
-| Build Tooling | Vite |
-| Testing | Pest, Laravel Feature Tests |
+| Area                 | Technologies                |
+| -------------------- | --------------------------- |
+| Frontend             | React, TypeScript           |
+| UI and Styling       | Tailwind CSS                |
+| Frontend Integration | Inertia.js                  |
+| Backend              | PHP, Laravel 13             |
+| Database             | SQLite                      |
+| Build Tooling        | Vite                        |
+| Testing              | Pest, Laravel Feature Tests |
 
 ## Getting Started
 
@@ -83,10 +89,8 @@ The project demonstrates a full-stack marketplace experience, including product 
 
 ### 1. Clone the repository
 
-Replace `YOUR_USERNAME` with your GitHub username.
-
 ```powershell
-git clone https://github.com/YOUR_USERNAME/wearcircuit.git
+git clone https://github.com/RohanRog/wearcircuit.git
 cd wearcircuit
 ```
 
@@ -154,6 +158,7 @@ The latest verified local test run completed with **47 passing tests and 176 ass
 WEARCIRCUIT uses a simulated checkout for demonstration purposes.
 
 The checkout flow includes:
+
 1. Shopping cart review
 2. Final order review
 3. Demo payment selection

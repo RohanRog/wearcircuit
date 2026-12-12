@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use stdClass;
 
 class ProductController extends Controller
 {
@@ -39,7 +41,7 @@ class ProductController extends Controller
             ]);
 
         // Category filter
-        if (!empty($validated['category'])) {
+        if (! empty($validated['category'])) {
             $query->where('products.category', $validated['category']);
         }
 
@@ -69,8 +71,8 @@ class ProductController extends Controller
 
         // Wearable device compatibility filter
         if (
-            !empty($validated['device_brand']) ||
-            !empty($validated['device_model'])
+            ! empty($validated['device_brand']) ||
+            ! empty($validated['device_model'])
         ) {
             $brand = $validated['device_brand'] ?? null;
             $model = $validated['device_model'] ?? null;
@@ -100,7 +102,7 @@ class ProductController extends Controller
 
         // Partial search, including compatible device names
         if ($search !== '') {
-            $searchPattern = '%' . $search . '%';
+            $searchPattern = '%'.$search.'%';
 
             $query->where(function ($searchQuery) use ($searchPattern) {
                 $searchQuery
@@ -147,7 +149,7 @@ class ProductController extends Controller
                         ->where('price_offers.is_active', true),
                 ]);
 
-            if (!empty($validated['category'])) {
+            if (! empty($validated['category'])) {
                 $fuzzyQuery->where(
                     'products.category',
                     $validated['category']
@@ -180,8 +182,8 @@ class ProductController extends Controller
 
             // Preserve device filters for fuzzy results.
             if (
-                !empty($validated['device_brand']) ||
-                !empty($validated['device_model'])
+                ! empty($validated['device_brand']) ||
+                ! empty($validated['device_model'])
             ) {
                 $brand = $validated['device_brand'] ?? null;
                 $model = $validated['device_model'] ?? null;
@@ -242,7 +244,7 @@ class ProductController extends Controller
             ])
             ->first();
 
-        if (!$product) {
+        if (! $product) {
             abort(404, 'Product not found.');
         }
 
@@ -256,7 +258,7 @@ class ProductController extends Controller
     /**
      * Apply the requested product ordering.
      */
-    private function applySorting($query, string $sort): void
+    private function applySorting(Builder $query, string $sort): void
     {
         switch ($sort) {
             case 'price_asc':
@@ -279,6 +281,9 @@ class ProductController extends Controller
 
     /**
      * Simple Levenshtein-based fallback for misspelled searches.
+     *
+     * @param  Collection<int, stdClass>  $products
+     * @return Collection<int, stdClass>
      */
     private function fuzzyMatch(Collection $products, string $search): Collection
     {
@@ -291,7 +296,7 @@ class ProductController extends Controller
             Str::lower($search),
             -1,
             PREG_SPLIT_NO_EMPTY
-        );
+        ) ?: [];
 
         $productIds = $products->pluck('id')->all();
 
@@ -312,15 +317,15 @@ class ProductController extends Controller
             ->groupBy('product_id')
             ->map(function ($rows) {
                 return $rows->map(
-                    fn ($row) => $row->brand . ' ' . $row->model
+                    fn ($row) => $row->brand.' '.$row->model
                 )->implode(' ');
             });
 
         return $products->filter(function ($product) use ($queryWords, $deviceTerms) {
             $text = Str::lower(
-                $product->name . ' ' .
-                $product->category . ' ' .
-                ($product->short_description ?? '') . ' ' .
+                $product->name.' '.
+                $product->category.' '.
+                ($product->short_description ?? '').' '.
                 ($deviceTerms->get($product->id) ?? '')
             );
 
@@ -329,7 +334,7 @@ class ProductController extends Controller
                 $text,
                 -1,
                 PREG_SPLIT_NO_EMPTY
-            );
+            ) ?: [];
 
             foreach ($queryWords as $queryWord) {
                 if (strlen($queryWord) < 3) {
@@ -349,7 +354,7 @@ class ProductController extends Controller
                     }
                 }
 
-                if (!$matched) {
+                if (! $matched) {
                     return false;
                 }
             }
@@ -360,6 +365,9 @@ class ProductController extends Controller
 
     /**
      * Attach seller offers and compatible device models to products.
+     *
+     * @param  Collection<int, stdClass>  $products
+     * @return array<int, array<string, mixed>>
      */
     private function attachDetails(Collection $products): array
     {

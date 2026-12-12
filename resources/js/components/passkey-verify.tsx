@@ -50,11 +50,7 @@ export default function PasskeyVerify({
                     onClick={verify}
                     disabled={isLoading}
                 >
-                    {isLoading ? (
-                        <Spinner />
-                    ) : (
-                        <KeyRound className="h-4 w-4" />
-                    )}
+                    {isLoading ? <Spinner /> : <KeyRound className="h-4 w-4" />}
 
                     {isLoading
                         ? (loadingLabel ?? 'Authenticating...')

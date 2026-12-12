@@ -29,7 +29,7 @@ export default function Security(props: Props) {
 
             <div className="space-y-9 text-foreground">
                 <div>
-                    <p className="text-xs font-black uppercase tracking-widest text-[#315CFF]">
+                    <p className="text-xs font-black tracking-widest text-[#315CFF] uppercase">
                         ACCOUNT PROTECTION
                     </p>
 
@@ -104,7 +104,9 @@ export default function Security(props: Props) {
                                         placeholder="Enter current password"
                                     />
 
-                                    <InputError message={errors.current_password} />
+                                    <InputError
+                                        message={errors.current_password}
+                                    />
                                 </div>
 
                                 <div className="grid gap-2">
@@ -156,7 +158,9 @@ export default function Security(props: Props) {
                                         data-test="update-password-button"
                                         className="h-11 rounded-xl bg-[#315CFF] px-7 font-bold text-white hover:bg-[#2449D8]"
                                     >
-                                        {processing ? 'Updating...' : 'Save new password'}
+                                        {processing
+                                            ? 'Updating...'
+                                            : 'Save new password'}
                                     </Button>
                                 </div>
                             </>
@@ -167,7 +171,7 @@ export default function Security(props: Props) {
                 {/* Two-factor authentication */}
                 <section className="rounded-2xl border border-border bg-card p-5 text-card-foreground sm:p-7">
                     <div className="mb-6">
-                        <p className="text-xs font-black uppercase tracking-widest text-[#159BA9]">
+                        <p className="text-xs font-black tracking-widest text-[#159BA9] uppercase">
                             EXTRA PROTECTION
                         </p>
 
@@ -190,7 +194,7 @@ export default function Security(props: Props) {
                 {/* Passkeys */}
                 <section className="rounded-2xl border border-border bg-card p-5 text-card-foreground sm:p-7">
                     <div className="mb-6">
-                        <p className="text-xs font-black uppercase tracking-widest text-[#315CFF]">
+                        <p className="text-xs font-black tracking-widest text-[#315CFF] uppercase">
                             MODERN SIGN-IN
                         </p>
 

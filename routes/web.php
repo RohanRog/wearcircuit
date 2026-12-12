@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\OrderController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -22,13 +24,13 @@ Route::middleware('auth')->group(function () {
     // Checkout
     Route::post(
         '/checkout',
-        [\App\Http\Controllers\CheckoutController::class, 'store']
+        [CheckoutController::class, 'store']
     )->name('checkout.store');
 
     // My Orders
     Route::get(
         '/orders',
-        [\App\Http\Controllers\OrderController::class, 'index']
+        [OrderController::class, 'index']
     )->name('orders.index');
 
     // Dashboard - login required, email verification not mandatory

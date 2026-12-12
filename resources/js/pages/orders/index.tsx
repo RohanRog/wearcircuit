@@ -51,7 +51,9 @@ function formatDate(value: string): string {
 }
 
 function statusLabel(status: string): string {
-    return status.replaceAll('_', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+    return status
+        .replaceAll('_', ' ')
+        .replace(/\b\w/g, (letter) => letter.toUpperCase());
 }
 
 export default function OrdersPage({ orders }: Props) {
@@ -102,7 +104,8 @@ export default function OrdersPage({ orders }: Props) {
                             </span>
 
                             <span className="text-lg font-black tracking-tight sm:text-xl">
-                                WEAR<span className="text-[#315CFF]">CIRCUIT</span>
+                                WEAR
+                                <span className="text-[#315CFF]">CIRCUIT</span>
                             </span>
                         </Link>
 
@@ -131,11 +134,11 @@ export default function OrdersPage({ orders }: Props) {
                 <main className="mx-auto max-w-6xl px-5 py-9 sm:px-7 sm:py-12">
                     {/* Order history banner */}
                     <section className="relative mb-8 overflow-hidden rounded-[28px] bg-[#151A32] px-6 py-8 text-white shadow-xl shadow-[#151A32]/10 sm:px-9 sm:py-10">
-                        <div className="pointer-events-none absolute -right-14 -top-24 h-72 w-72 rounded-full bg-[#315CFF]/40 blur-3xl" />
-                        <div className="pointer-events-none absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-[#24C8D6]/20 blur-3xl" />
+                        <div className="pointer-events-none absolute -top-24 -right-14 h-72 w-72 rounded-full bg-[#315CFF]/40 blur-3xl" />
+                        <div className="pointer-events-none absolute right-1/3 -bottom-28 h-56 w-56 rounded-full bg-[#24C8D6]/20 blur-3xl" />
 
                         <div className="relative max-w-2xl">
-                            <p className="mb-3 text-xs font-extrabold uppercase tracking-[0.22em] text-[#24C8D6]">
+                            <p className="mb-3 text-xs font-extrabold tracking-[0.22em] text-[#24C8D6] uppercase">
                                 YOUR ACCOUNT · PURCHASE HISTORY
                             </p>
 
@@ -144,7 +147,9 @@ export default function OrdersPage({ orders }: Props) {
                             </h1>
 
                             <p className="mt-3 max-w-xl text-sm leading-6 text-[#D4DCF2] sm:text-base">
-                                Review your purchases, check order details and find your digital activation codes whenever you need them.
+                                Review your purchases, check order details and
+                                find your digital activation codes whenever you
+                                need them.
                             </p>
                         </div>
 
@@ -174,7 +179,7 @@ export default function OrdersPage({ orders }: Props) {
                     {/* Page heading */}
                     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
                         <div>
-                            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#315CFF]">
+                            <p className="text-xs font-extrabold tracking-[0.18em] text-[#315CFF] uppercase">
                                 ORDER HISTORY
                             </p>
 
@@ -207,7 +212,9 @@ export default function OrdersPage({ orders }: Props) {
                             </h3>
 
                             <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted-foreground">
-                                You haven't placed an order yet. Explore the marketplace to find digital fitness products and wearable content.
+                                You haven't placed an order yet. Explore the
+                                marketplace to find digital fitness products and
+                                wearable content.
                             </p>
 
                             <Link
@@ -228,7 +235,7 @@ export default function OrdersPage({ orders }: Props) {
                                     <div className="flex flex-col justify-between gap-5 border-b border-border px-5 py-5 sm:flex-row sm:items-center sm:px-7">
                                         <div>
                                             <div className="flex flex-wrap items-center gap-3">
-                                                <span className="text-xs font-extrabold uppercase tracking-[0.16em] text-muted-foreground">
+                                                <span className="text-xs font-extrabold tracking-[0.16em] text-muted-foreground uppercase">
                                                     Order
                                                 </span>
 
@@ -242,17 +249,21 @@ export default function OrdersPage({ orders }: Props) {
                                             </div>
 
                                             <p className="mt-2 text-sm text-muted-foreground">
-                                                Placed {formatDate(order.created_at)}
+                                                Placed{' '}
+                                                {formatDate(order.created_at)}
                                             </p>
                                         </div>
 
                                         <div className="sm:text-right">
-                                            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                                            <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
                                                 Order total
                                             </p>
 
                                             <p className="mt-1 text-2xl font-black text-[#315CFF]">
-                                                {formatPrice(order.total_amount, order.currency)}
+                                                {formatPrice(
+                                                    order.total_amount,
+                                                    order.currency,
+                                                )}
                                             </p>
                                         </div>
                                     </div>
@@ -288,23 +299,32 @@ export default function OrdersPage({ orders }: Props) {
                                                             </div>
 
                                                             <div className="min-w-0">
-                                                                <h4 className="break-words font-extrabold text-foreground">
-                                                                    {item.product_name}
+                                                                <h4 className="font-extrabold break-words text-foreground">
+                                                                    {
+                                                                        item.product_name
+                                                                    }
                                                                 </h4>
 
                                                                 <p className="mt-1 text-sm text-muted-foreground">
-                                                                    Sold by {item.seller_name}
+                                                                    Sold by{' '}
+                                                                    {
+                                                                        item.seller_name
+                                                                    }
                                                                 </p>
 
                                                                 <p className="mt-1 text-xs font-semibold text-muted-foreground">
-                                                                    Quantity: {item.quantity}
+                                                                    Quantity:{' '}
+                                                                    {
+                                                                        item.quantity
+                                                                    }
                                                                 </p>
                                                             </div>
                                                         </div>
 
                                                         <p className="shrink-0 font-black text-foreground">
                                                             {formatPrice(
-                                                                item.unit_price * item.quantity,
+                                                                item.unit_price *
+                                                                    item.quantity,
                                                                 order.currency,
                                                             )}
                                                         </p>
@@ -314,52 +334,80 @@ export default function OrdersPage({ orders }: Props) {
                                                     <div className="mt-5 rounded-xl border border-border bg-background p-4">
                                                         <div className="flex flex-wrap items-center justify-between gap-2">
                                                             <div>
-                                                                <p className="text-[11px] font-extrabold uppercase tracking-[0.15em] text-muted-foreground">
-                                                                    Digital activation code
+                                                                <p className="text-[11px] font-extrabold tracking-[0.15em] text-muted-foreground uppercase">
+                                                                    Digital
+                                                                    activation
+                                                                    code
                                                                 </p>
 
                                                                 <p className="mt-1 text-xs text-muted-foreground">
-                                                                    Keep this code for your records.
+                                                                    Keep this
+                                                                    code for
+                                                                    your
+                                                                    records.
                                                                 </p>
                                                             </div>
 
                                                             {item.key_status && (
                                                                 <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[11px] font-extrabold text-emerald-700 dark:text-emerald-300">
-                                                                    {statusLabel(item.key_status)}
+                                                                    {statusLabel(
+                                                                        item.key_status,
+                                                                    )}
                                                                 </span>
                                                             )}
                                                         </div>
 
                                                         {item.activation_code ? (
                                                             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                                                                <code className="break-all rounded-lg bg-[#151A32] px-4 py-3 font-mono text-base font-bold tracking-wider text-[#CEFA55] sm:text-lg">
-                                                                    {item.activation_code}
+                                                                <code className="rounded-lg bg-[#151A32] px-4 py-3 font-mono text-base font-bold tracking-wider break-all text-[#CEFA55] sm:text-lg">
+                                                                    {
+                                                                        item.activation_code
+                                                                    }
                                                                 </code>
 
                                                                 <button
                                                                     type="button"
-                                                                    onClick={() => copyActivationCode(item)}
-                                                                    className="shrink-0 rounded-xl bg-[#315CFF] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-[#244DE0] focus:outline-none focus:ring-2 focus:ring-[#315CFF] focus:ring-offset-2 focus:ring-offset-background"
+                                                                    onClick={() =>
+                                                                        copyActivationCode(
+                                                                            item,
+                                                                        )
+                                                                    }
+                                                                    className="shrink-0 rounded-xl bg-[#315CFF] px-4 py-3 text-sm font-extrabold text-white transition hover:bg-[#244DE0] focus:ring-2 focus:ring-[#315CFF] focus:ring-offset-2 focus:ring-offset-background focus:outline-none"
                                                                 >
-                                                                    {copiedKey === item.id
+                                                                    {copiedKey ===
+                                                                    item.id
                                                                         ? 'Copied!'
                                                                         : 'Copy code'}
                                                                 </button>
                                                             </div>
                                                         ) : (
                                                             <p className="mt-3 rounded-lg bg-amber-500/10 px-3 py-2 text-sm font-medium text-amber-800 dark:text-amber-200">
-                                                                No activation code is available for this item.
+                                                                No activation
+                                                                code is
+                                                                available for
+                                                                this item.
                                                             </p>
                                                         )}
 
-                                                        {copyError === item.id && (
+                                                        {copyError ===
+                                                            item.id && (
                                                             <p className="mt-2 text-xs font-medium text-red-600 dark:text-red-400">
-                                                                Copy was blocked by the browser. Select the code and copy it manually.
+                                                                Copy was blocked
+                                                                by the browser.
+                                                                Select the code
+                                                                and copy it
+                                                                manually.
                                                             </p>
                                                         )}
 
                                                         <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
-                                                            WEARCIRCUIT demonstration checkout: generated codes are sample data and are not real product licences.
+                                                            WEARCIRCUIT
+                                                            demonstration
+                                                            checkout: generated
+                                                            codes are sample
+                                                            data and are not
+                                                            real product
+                                                            licences.
                                                         </p>
                                                     </div>
                                                 </div>
@@ -369,11 +417,11 @@ export default function OrdersPage({ orders }: Props) {
                                         {/* Payment reference */}
                                         {order.payment_reference && (
                                             <div className="mt-5 rounded-xl bg-muted px-4 py-3">
-                                                <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-muted-foreground">
+                                                <p className="text-[10px] font-extrabold tracking-[0.15em] text-muted-foreground uppercase">
                                                     Payment reference · Demo
                                                 </p>
 
-                                                <p className="mt-1 break-all font-mono text-xs font-semibold text-foreground">
+                                                <p className="mt-1 font-mono text-xs font-semibold break-all text-foreground">
                                                     {order.payment_reference}
                                                 </p>
                                             </div>

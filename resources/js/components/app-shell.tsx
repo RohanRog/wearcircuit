@@ -21,9 +21,7 @@ export function AppShell({ children, variant = 'sidebar' }: Props) {
 
     return (
         <div className="min-h-screen w-full bg-background text-foreground">
-            <SidebarProvider defaultOpen={isOpen}>
-                {children}
-            </SidebarProvider>
+            <SidebarProvider defaultOpen={isOpen}>{children}</SidebarProvider>
         </div>
     );
 }

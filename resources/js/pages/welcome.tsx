@@ -79,10 +79,7 @@ function priceFor(price: number | null): string {
     }).format(Number(price));
 }
 
-async function getJson<T>(
-    url: string,
-    signal: AbortSignal,
-): Promise<T> {
+async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
     const response = await fetch(url, {
         headers: { Accept: 'application/json' },
         signal,
@@ -190,7 +187,10 @@ function WatchIllustration() {
                 opacity=".5"
             />
 
-            <g transform="translate(175 34) rotate(-10 120 210)" filter="url(#watchShadow)">
+            <g
+                transform="translate(175 34) rotate(-10 120 210)"
+                filter="url(#watchShadow)"
+            >
                 <rect
                     x="76"
                     y="0"
@@ -394,17 +394,16 @@ function WatchIllustration() {
 }
 
 function ProductArtwork({ category }: { category: string }) {
-    const style =
-        categoryStyles[category] ?? categoryStyles['Fitness Apps'];
+    const style = categoryStyles[category] ?? categoryStyles['Fitness Apps'];
 
     return (
         <div
             className={`relative flex h-48 items-center justify-center overflow-hidden bg-gradient-to-br ${style.gradient}`}
         >
-            <div className="absolute -right-8 -top-10 h-40 w-40 rounded-full border border-white/30" />
+            <div className="absolute -top-10 -right-8 h-40 w-40 rounded-full border border-white/30" />
             <div className="absolute -bottom-16 -left-7 h-44 w-44 rounded-full border border-white/25" />
 
-            <div className="absolute left-5 top-5 rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[9px] font-extrabold tracking-[.18em] text-white">
+            <div className="absolute top-5 left-5 rounded-full border border-white/40 bg-white/15 px-3 py-1 text-[9px] font-extrabold tracking-[.18em] text-white">
                 {style.label}
             </div>
 
@@ -513,13 +512,13 @@ function ProductCard({ product }: { product: Product }) {
             <div className="relative">
                 <ProductArtwork category={product.category} />
 
-                <span className="absolute right-4 top-4 rounded-full bg-background/95 px-3 py-1.5 text-[9px] font-extrabold tracking-widest text-foreground shadow-sm">
+                <span className="absolute top-4 right-4 rounded-full bg-background/95 px-3 py-1.5 text-[9px] font-extrabold tracking-widest text-foreground shadow-sm">
                     {badge}
                 </span>
             </div>
 
             <div className="p-5">
-                <p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-[#315CFF]">
+                <p className="text-[10px] font-extrabold tracking-[.18em] text-[#315CFF] uppercase">
                     {product.category}
                 </p>
 
@@ -550,7 +549,7 @@ function ProductCard({ product }: { product: Product }) {
 
                 <div className="mt-5 flex items-end justify-between border-t border-border pt-4">
                     <div>
-                        <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                        <p className="text-[10px] font-bold tracking-wider text-muted-foreground uppercase">
                             Starting at
                         </p>
 
@@ -595,7 +594,7 @@ function ProductSection({
             <div className="mx-auto max-w-7xl px-5 lg:px-8">
                 <div className="mb-7 flex flex-wrap items-end justify-between gap-3">
                     <div>
-                        <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#315CFF]">
+                        <p className="text-[10px] font-extrabold tracking-[.2em] text-[#315CFF] uppercase">
                             {eyebrow}
                         </p>
 
@@ -650,7 +649,7 @@ function ProductSection({
                                     From {priceFor(product.starting_price)}
                                 </p>
 
-                                <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-muted-foreground">
+                                <p className="mt-1 text-[9px] font-bold tracking-wider text-muted-foreground uppercase">
                                     {product.category}
                                 </p>
                             </div>
@@ -687,10 +686,7 @@ export default function Welcome() {
                     '/api/home/trending',
                     controller.signal,
                 ),
-                getJson<ApiList<Product>>(
-                    '/api/home/deals',
-                    controller.signal,
-                ),
+                getJson<ApiList<Product>>('/api/home/deals', controller.signal),
                 getJson<ApiList<Product>>(
                     '/api/home/new-products',
                     controller.signal,
@@ -751,9 +747,7 @@ export default function Welcome() {
                 setProducts(result.data);
             } catch (err) {
                 if (!controller.signal.aborted) {
-                    setError(
-                        'We could not load products. Please try again.',
-                    );
+                    setError('We could not load products. Please try again.');
 
                     console.error('Product API error:', err);
                 }
@@ -776,7 +770,7 @@ export default function Welcome() {
 
             <div className="min-h-screen bg-background text-foreground">
                 {/* Announcement bar keeps the dark brand treatment */}
-                <div className="bg-[#151A32] px-4 py-2 text-center text-[10px] font-bold uppercase tracking-[.18em] text-white sm:text-xs">
+                <div className="bg-[#151A32] px-4 py-2 text-center text-[10px] font-bold tracking-[.18em] text-white uppercase sm:text-xs">
                     Discover more. Connect better. Move smarter.
                     <span className="ml-2 text-[#CEFA55]">
                         The wearable marketplace
@@ -875,17 +869,17 @@ export default function Welcome() {
                 <main>
                     {/* Hero */}
                     <section className="relative isolate overflow-hidden bg-background">
-                        <div className="absolute -right-32 -top-36 -z-10 h-[520px] w-[520px] rounded-full bg-[#315CFF]/10 blur-3xl" />
+                        <div className="absolute -top-36 -right-32 -z-10 h-[520px] w-[520px] rounded-full bg-[#315CFF]/10 blur-3xl" />
                         <div className="absolute -bottom-40 left-1/4 -z-10 h-[420px] w-[420px] rounded-full bg-[#24C8D6]/10 blur-3xl" />
 
                         <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-14 md:py-20 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-24">
                             <div className="relative z-10">
-                                <div className="inline-flex items-center gap-2 rounded-full border border-[#315CFF]/25 bg-card px-4 py-2 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#315CFF] shadow-sm">
+                                <div className="inline-flex items-center gap-2 rounded-full border border-[#315CFF]/25 bg-card px-4 py-2 text-[10px] font-extrabold tracking-[.18em] text-[#315CFF] uppercase shadow-sm">
                                     <span className="h-2 w-2 rounded-full bg-[#CEFA55] ring-2 ring-[#CEFA55]/30" />
                                     THE WEARABLE MARKETPLACE
                                 </div>
 
-                                <h1 className="mt-7 max-w-2xl text-5xl font-black leading-[1.03] tracking-[-.055em] text-foreground sm:text-6xl lg:text-7xl">
+                                <h1 className="mt-7 max-w-2xl text-5xl leading-[1.03] font-black tracking-[-.055em] text-foreground sm:text-6xl lg:text-7xl">
                                     Your tech.
                                     <br />
                                     Your training.
@@ -921,7 +915,10 @@ export default function Welcome() {
                                 <div className="mt-12 flex flex-wrap gap-x-10 gap-y-5 border-t border-border pt-7">
                                     <div>
                                         <p className="text-2xl font-black tracking-tight text-foreground">
-                                            20<span className="text-[#315CFF]">+</span>
+                                            20
+                                            <span className="text-[#315CFF]">
+                                                +
+                                            </span>
                                         </p>
 
                                         <p className="mt-1 text-xs font-semibold text-muted-foreground">
@@ -956,7 +953,7 @@ export default function Welcome() {
                                 <div className="absolute inset-5 rounded-[42px] bg-gradient-to-br from-[#315CFF]/20 via-[#24C8D6]/20 to-[#CEFA55]/30 blur-2xl" />
 
                                 <div className="relative overflow-hidden rounded-[34px] border border-border bg-card/75 p-3 shadow-[0_28px_80px_rgba(35,58,125,.13)] backdrop-blur">
-                                    <div className="absolute left-7 top-7 z-10 rounded-full border border-border bg-background/90 px-3 py-2 text-[9px] font-extrabold tracking-[.18em] text-[#315CFF] shadow-sm">
+                                    <div className="absolute top-7 left-7 z-10 rounded-full border border-border bg-background/90 px-3 py-2 text-[9px] font-extrabold tracking-[.18em] text-[#315CFF] shadow-sm">
                                         SMARTER BY DESIGN
                                     </div>
 
@@ -966,7 +963,7 @@ export default function Welcome() {
 
                                     <div className="relative z-10 -mt-2 flex items-center justify-between rounded-2xl bg-[#151A32] px-5 py-4 text-white">
                                         <div>
-                                            <p className="text-[9px] font-bold uppercase tracking-[.18em] text-[#9EABC9]">
+                                            <p className="text-[9px] font-bold tracking-[.18em] text-[#9EABC9] uppercase">
                                                 Your connected life
                                             </p>
 
@@ -976,7 +973,8 @@ export default function Welcome() {
                                         </div>
 
                                         <span className="rounded-xl bg-[#CEFA55] px-3 py-2 text-xs font-black text-[#151A32]">
-                                            SYNCED <span aria-hidden="true">↔</span>
+                                            SYNCED{' '}
+                                            <span aria-hidden="true">↔</span>
                                         </span>
                                     </div>
                                 </div>
@@ -992,7 +990,7 @@ export default function Welcome() {
                         <div className="mx-auto max-w-7xl px-5 lg:px-8">
                             <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
                                 <div>
-                                    <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#315CFF]">
+                                    <p className="text-[10px] font-extrabold tracking-[.2em] text-[#315CFF] uppercase">
                                         FIND YOUR NEXT MOVE
                                     </p>
 
@@ -1002,8 +1000,9 @@ export default function Welcome() {
                                 </div>
 
                                 <p className="max-w-sm text-sm leading-6 text-muted-foreground">
-                                    From training plans to wearable customisation,
-                                    find digital products that fit your routine.
+                                    From training plans to wearable
+                                    customisation, find digital products that
+                                    fit your routine.
                                 </p>
                             </div>
 
@@ -1042,10 +1041,12 @@ export default function Welcome() {
 
                                         <span className="mt-1 block text-xs text-muted-foreground">
                                             Browse collection{' '}
-                                            <span className="text-[#315CFF]">→</span>
+                                            <span className="text-[#315CFF]">
+                                                →
+                                            </span>
                                         </span>
 
-                                        <span className="absolute -bottom-8 -right-5 h-24 w-24 rounded-full border-[14px] border-[#315CFF]/5 transition group-hover:scale-125" />
+                                        <span className="absolute -right-5 -bottom-8 h-24 w-24 rounded-full border-[14px] border-[#315CFF]/5 transition group-hover:scale-125" />
                                     </button>
                                 ))}
                             </div>
@@ -1082,7 +1083,7 @@ export default function Welcome() {
                         <div className="mx-auto max-w-7xl px-5 lg:px-8">
                             <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
                                 <div>
-                                    <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#315CFF]">
+                                    <p className="text-[10px] font-extrabold tracking-[.2em] text-[#315CFF] uppercase">
                                         THE WEARCIRCUIT MARKETPLACE
                                     </p>
 
@@ -1106,7 +1107,7 @@ export default function Welcome() {
                                 <div className="relative">
                                     <svg
                                         viewBox="0 0 24 24"
-                                        className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground"
+                                        className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-muted-foreground"
                                         fill="none"
                                         stroke="currentColor"
                                         strokeWidth="2"
@@ -1123,7 +1124,7 @@ export default function Welcome() {
                                             setSearch(event.target.value)
                                         }
                                         placeholder="Search products, programmes or devices..."
-                                        className="min-h-14 w-full rounded-xl border border-input bg-background pl-12 pr-4 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-[#315CFF] focus:ring-4 focus:ring-[#315CFF]/10"
+                                        className="min-h-14 w-full rounded-xl border border-input bg-background pr-4 pl-12 text-sm text-foreground transition outline-none placeholder:text-muted-foreground focus:border-[#315CFF] focus:ring-4 focus:ring-[#315CFF]/10"
                                     />
                                 </div>
 
@@ -1135,7 +1136,9 @@ export default function Welcome() {
                                         }
                                         className="rounded-xl border border-input bg-background px-4 py-3 text-sm font-semibold text-foreground outline-none focus:border-[#315CFF]"
                                     >
-                                        <option value="All">All categories</option>
+                                        <option value="All">
+                                            All categories
+                                        </option>
 
                                         {categories.slice(1).map((item) => (
                                             <option key={item} value={item}>
@@ -1167,10 +1170,16 @@ export default function Welcome() {
                                         }
                                         className="rounded-xl border border-input bg-background px-4 py-3 text-sm font-semibold text-foreground outline-none focus:border-[#315CFF]"
                                     >
-                                        <option value="popular">Most popular</option>
+                                        <option value="popular">
+                                            Most popular
+                                        </option>
                                         <option value="newest">Newest</option>
-                                        <option value="price_asc">Lowest price</option>
-                                        <option value="price_desc">Highest price</option>
+                                        <option value="price_asc">
+                                            Lowest price
+                                        </option>
+                                        <option value="price_desc">
+                                            Highest price
+                                        </option>
                                     </select>
 
                                     <button
@@ -1188,14 +1197,14 @@ export default function Welcome() {
                                 </div>
                             </div>
 
-                            <div className="mb-5 mt-7 flex items-center justify-between">
+                            <div className="mt-7 mb-5 flex items-center justify-between">
                                 <p className="text-sm font-semibold text-muted-foreground">
                                     {loading
                                         ? 'Finding your products...'
                                         : `${products.length} matching products`}
                                 </p>
 
-                                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
+                                <span className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">
                                     Sorted by {sort.replace('_', ' ')}
                                 </span>
                             </div>
@@ -1226,7 +1235,8 @@ export default function Welcome() {
                                     </p>
 
                                     <p className="mt-2 text-sm text-muted-foreground">
-                                        Try another search or reset your filters.
+                                        Try another search or reset your
+                                        filters.
                                     </p>
                                 </div>
                             )}
@@ -1238,16 +1248,16 @@ export default function Welcome() {
                         id="compatibility"
                         className="relative overflow-hidden bg-[#151A32] py-16 text-white sm:py-20"
                     >
-                        <div className="absolute -right-24 -top-28 h-96 w-96 rounded-full bg-[#315CFF]/30 blur-3xl" />
+                        <div className="absolute -top-28 -right-24 h-96 w-96 rounded-full bg-[#315CFF]/30 blur-3xl" />
                         <div className="absolute -bottom-36 left-1/3 h-96 w-96 rounded-full bg-[#24C8D6]/15 blur-3xl" />
 
                         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
                             <div>
-                                <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[#CEFA55]">
+                                <p className="text-[10px] font-extrabold tracking-[.22em] text-[#CEFA55] uppercase">
                                     THE WEARCIRCUIT DIFFERENCE
                                 </p>
 
-                                <h2 className="mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl">
+                                <h2 className="mt-4 text-4xl leading-tight font-black tracking-tight sm:text-5xl">
                                     Your device deserves the{' '}
                                     <span className="text-[#24C8D6]">
                                         right match.
@@ -1271,7 +1281,7 @@ export default function Welcome() {
                             <div className="rounded-[28px] border border-white/10 bg-white/[.06] p-6 backdrop-blur sm:p-8">
                                 <div className="flex items-center justify-between gap-3">
                                     <div>
-                                        <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-[#24C8D6]">
+                                        <p className="text-[10px] font-extrabold tracking-[.2em] text-[#24C8D6] uppercase">
                                             DEVICE DISCOVERY
                                         </p>
 

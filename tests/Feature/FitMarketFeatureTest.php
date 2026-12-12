@@ -13,7 +13,9 @@ class FitMarketFeatureTest extends TestCase
     use RefreshDatabase;
 
     private int $productId;
+
     private int $sellerId;
+
     private int $offerId;
 
     protected function setUp(): void

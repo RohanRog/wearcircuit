@@ -66,9 +66,9 @@ function categoryLabel(category: string): string {
 function WatchArtwork() {
     return (
         <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[2rem] bg-[#315CFF] p-8 sm:min-h-[440px]">
-            <div className="absolute -left-16 -top-20 h-64 w-64 rounded-full border-[34px] border-white/10" />
-            <div className="absolute -bottom-28 -right-14 h-80 w-80 rounded-full bg-[#24C8D6]/40 blur-2xl" />
-            <div className="absolute right-10 top-10 h-24 w-24 rounded-full bg-[#CEFA55] blur-2xl" />
+            <div className="absolute -top-20 -left-16 h-64 w-64 rounded-full border-[34px] border-white/10" />
+            <div className="absolute -right-14 -bottom-28 h-80 w-80 rounded-full bg-[#24C8D6]/40 blur-2xl" />
+            <div className="absolute top-10 right-10 h-24 w-24 rounded-full bg-[#CEFA55] blur-2xl" />
 
             <div className="relative z-10 flex flex-col items-center">
                 <div className="relative flex h-[255px] w-[170px] items-center justify-center rounded-[3rem] bg-[#151A32] shadow-[0_35px_80px_rgba(9,18,57,0.45)] ring-4 ring-white/20">
@@ -94,7 +94,7 @@ function WatchArtwork() {
                         <div className="mt-5 h-1.5 w-16 rounded-full bg-[#24C8D6]" />
                     </div>
 
-                    <span className="absolute -right-2 top-20 h-10 w-2 rounded-r-full bg-[#29355C]" />
+                    <span className="absolute top-20 -right-2 h-10 w-2 rounded-r-full bg-[#29355C]" />
                 </div>
 
                 <span className="mt-28 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-xs font-bold tracking-[0.18em] text-white backdrop-blur">
@@ -151,9 +151,7 @@ export default function ProductDetails({ slug }: Props) {
                 );
 
                 setSelectedOfferId(
-                    firstAvailable?.id ??
-                    result.data.offers?.[0]?.id ??
-                    null,
+                    firstAvailable?.id ?? result.data.offers?.[0]?.id ?? null,
                 );
             } catch (err) {
                 if (!controller.signal.aborted) {
@@ -170,7 +168,7 @@ export default function ProductDetails({ slug }: Props) {
             }
         }
 
-        loadProduct();
+        void loadProduct();
 
         return () => controller.abort();
     }, [slug]);
@@ -181,9 +179,7 @@ export default function ProductDetails({ slug }: Props) {
 
     const compatibleDevices = useMemo(
         () =>
-            product?.compatibilities.filter(
-                (item) => item.is_compatible,
-            ) ?? [],
+            product?.compatibilities.filter((item) => item.is_compatible) ?? [],
         [product],
     );
 
@@ -254,9 +250,7 @@ export default function ProductDetails({ slug }: Props) {
 
             localStorage.setItem(CART_KEY, JSON.stringify(cart));
 
-            setCartMessage(
-                `${product.name} has been added to your cart.`,
-            );
+            setCartMessage(`${product.name} has been added to your cart.`);
         } catch {
             setCartMessage(
                 'Unable to save your cart. Please check your browser storage.',
@@ -321,7 +315,8 @@ export default function ProductDetails({ slug }: Props) {
                             </span>
 
                             <span className="text-lg font-black tracking-tight">
-                                WEAR<span className="text-[#315CFF]">CIRCUIT</span>
+                                WEAR
+                                <span className="text-[#315CFF]">CIRCUIT</span>
                             </span>
                         </Link>
 
@@ -398,7 +393,7 @@ export default function ProductDetails({ slug }: Props) {
                                 </span>
                             </div>
 
-                            <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+                            <h1 className="mt-5 text-4xl leading-[1.05] font-black tracking-tight sm:text-5xl lg:text-6xl">
                                 {product.name}
                             </h1>
 
@@ -407,7 +402,8 @@ export default function ProductDetails({ slug }: Props) {
                             </p>
 
                             {product.short_description &&
-                                product.short_description !== product.description && (
+                                product.short_description !==
+                                    product.description && (
                                     <p className="mt-3 text-sm leading-6 text-muted-foreground">
                                         {product.short_description}
                                     </p>
@@ -415,19 +411,22 @@ export default function ProductDetails({ slug }: Props) {
 
                             <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
                                 <div className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm">
-                                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                                    <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
                                         Starting from
                                     </p>
 
                                     <p className="mt-2 text-2xl font-black text-[#315CFF]">
                                         {product.starting_price !== null
-                                            ? formatPrice(product.starting_price, 'EUR')
+                                            ? formatPrice(
+                                                  product.starting_price,
+                                                  'EUR',
+                                              )
                                             : 'Unavailable'}
                                     </p>
                                 </div>
 
                                 <div className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm">
-                                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                                    <p className="text-xs font-bold tracking-wider text-muted-foreground uppercase">
                                         Seller offers
                                     </p>
 
@@ -442,7 +441,8 @@ export default function ProductDetails({ slug }: Props) {
                                     href="#seller-offers"
                                     className="rounded-xl bg-[#315CFF] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#315CFF]/20 transition hover:-translate-y-0.5 hover:bg-[#2449D8]"
                                 >
-                                    Compare offers <span aria-hidden="true">↓</span>
+                                    Compare offers{' '}
+                                    <span aria-hidden="true">↓</span>
                                 </a>
 
                                 <a
@@ -454,7 +454,8 @@ export default function ProductDetails({ slug }: Props) {
                             </div>
 
                             <p className="mt-5 text-xs text-muted-foreground">
-                                Marketplace sample data is provided for demonstration purposes.
+                                Marketplace sample data is provided for
+                                demonstration purposes.
                             </p>
                         </div>
                     </section>
@@ -475,7 +476,8 @@ export default function ProductDetails({ slug }: Props) {
                                 </h2>
 
                                 <p className="mt-2 text-muted-foreground">
-                                    Compare price, seller rating and availability before adding the offer.
+                                    Compare price, seller rating and
+                                    availability before adding the offer.
                                 </p>
                             </div>
 
@@ -529,19 +531,26 @@ export default function ProductDetails({ slug }: Props) {
                                                         : 'bg-muted text-muted-foreground'
                                                 }`}
                                             >
-                                                {selected ? 'Selected' : 'Select'}
+                                                {selected
+                                                    ? 'Selected'
+                                                    : 'Select'}
                                             </span>
                                         </div>
 
                                         <div className="mt-6 flex items-center gap-2">
-                                            <span className="text-amber-500">★</span>
+                                            <span className="text-amber-500">
+                                                ★
+                                            </span>
 
                                             <span className="font-bold">
-                                                {Number(offer.seller.rating).toFixed(1)}
+                                                {Number(
+                                                    offer.seller.rating,
+                                                ).toFixed(1)}
                                             </span>
 
                                             <span className="text-xs text-muted-foreground">
-                                                ({offer.seller.review_count} sample reviews)
+                                                ({offer.seller.review_count}{' '}
+                                                sample reviews)
                                             </span>
                                         </div>
 
@@ -552,7 +561,10 @@ export default function ProductDetails({ slug }: Props) {
                                                 </p>
 
                                                 <p className="mt-1 text-2xl font-black text-[#315CFF]">
-                                                    {formatPrice(offer.price, offer.currency)}
+                                                    {formatPrice(
+                                                        offer.price,
+                                                        offer.currency,
+                                                    )}
                                                 </p>
                                             </div>
 
@@ -637,7 +649,6 @@ export default function ProductDetails({ slug }: Props) {
                                         role="status"
                                     >
                                         {cartMessage}{' '}
-
                                         {cartMessage.includes('added') && (
                                             <Link
                                                 href="/cart"
@@ -668,12 +679,14 @@ export default function ProductDetails({ slug }: Props) {
                                 </h2>
 
                                 <p className="mt-3 max-w-2xl text-muted-foreground">
-                                    Review the device models recorded as compatible with this product.
+                                    Review the device models recorded as
+                                    compatible with this product.
                                 </p>
                             </div>
 
                             <span className="w-fit rounded-full bg-[#24C8D6]/15 px-4 py-2 text-xs font-black text-teal-700 dark:text-teal-300">
-                                {compatibleDevices.length} COMPATIBLE MODELS LISTED
+                                {compatibleDevices.length} COMPATIBLE MODELS
+                                LISTED
                             </span>
                         </div>
 
@@ -704,7 +717,8 @@ export default function ProductDetails({ slug }: Props) {
 
                                         {device.operating_system && (
                                             <p className="mt-3 text-xs text-muted-foreground">
-                                                Operating system: {device.operating_system}
+                                                Operating system:{' '}
+                                                {device.operating_system}
                                             </p>
                                         )}
 
@@ -718,16 +732,22 @@ export default function ProductDetails({ slug }: Props) {
                             </div>
                         ) : (
                             <div className="mt-8 rounded-2xl bg-muted p-6 text-sm text-muted-foreground">
-                                No compatible device models are currently listed for this product.
+                                No compatible device models are currently listed
+                                for this product.
                             </div>
                         )}
 
                         <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-6 text-amber-800 dark:text-amber-200">
-                            Compatibility information is fictional demonstration data and has not been independently verified by device manufacturers. A device not listed here should be treated as unverified, not automatically incompatible.
+                            Compatibility information is fictional demonstration
+                            data and has not been independently verified by
+                            device manufacturers. A device not listed here
+                            should be treated as unverified, not automatically
+                            incompatible.
                         </div>
 
                         <p className="mt-4 text-xs text-muted-foreground">
-                            Compatible brands: {compatibleBrands.join(', ') || 'Not specified'}
+                            Compatible brands:{' '}
+                            {compatibleBrands.join(', ') || 'Not specified'}
                         </p>
                     </section>
 
@@ -743,7 +763,8 @@ export default function ProductDetails({ slug }: Props) {
                             </h2>
 
                             <p className="mt-2 text-sm text-muted-foreground">
-                                Discover more products selected for your active life.
+                                Discover more products selected for your active
+                                life.
                             </p>
                         </div>
 
@@ -764,7 +785,8 @@ export default function ProductDetails({ slug }: Props) {
                         </Link>
 
                         <p className="text-xs text-muted-foreground">
-                            Your tech. Your training. All in sync. · Demonstration marketplace
+                            Your tech. Your training. All in sync. ·
+                            Demonstration marketplace
                         </p>
                     </div>
                 </footer>

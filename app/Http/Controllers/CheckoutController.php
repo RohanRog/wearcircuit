@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -44,7 +44,7 @@ class CheckoutController extends Controller
                         'sellers.name as seller_name',
                     ]);
 
-                if (!$offer) {
+                if (! $offer) {
                     throw ValidationException::withMessages([
                         'items' => 'A selected seller offer is no longer available.',
                     ]);
@@ -87,7 +87,7 @@ class CheckoutController extends Controller
                 'total_amount' => $totalCents / 100,
                 'currency' => $currency ?? 'EUR',
                 'status' => 'completed',
-                'payment_reference' => 'FIT-' . Str::upper(Str::random(12)),
+                'payment_reference' => 'FIT-'.Str::upper(Str::random(12)),
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);
@@ -111,9 +111,9 @@ class CheckoutController extends Controller
                     ]);
 
                     $activationCode = 'FIT-'
-                        . Str::upper(Str::random(4)) . '-'
-                        . Str::upper(Str::random(4)) . '-'
-                        . Str::upper(Str::random(4));
+                        .Str::upper(Str::random(4)).'-'
+                        .Str::upper(Str::random(4)).'-'
+                        .Str::upper(Str::random(4));
 
                     DB::table('digital_keys')->insert([
                         'order_item_id' => $orderItemId,

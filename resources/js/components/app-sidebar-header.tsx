@@ -17,7 +17,7 @@ export function AppSidebarHeader({
                 <SidebarTrigger className="rounded-xl text-muted-foreground transition hover:bg-accent hover:text-accent-foreground" />
 
                 <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#315CFF]">
+                    <p className="text-[10px] font-black tracking-[0.2em] text-[#315CFF] uppercase">
                         WEARCIRCUIT MEMBER AREA
                     </p>
 

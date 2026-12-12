@@ -11,7 +11,7 @@ export default function Appearance() {
 
             <div className="space-y-8 text-foreground">
                 <div>
-                    <p className="text-xs font-black uppercase tracking-widest text-[#315CFF]">
+                    <p className="text-xs font-black tracking-widest text-[#315CFF] uppercase">
                         PERSONAL EXPERIENCE
                     </p>
 
@@ -20,8 +20,8 @@ export default function Appearance() {
                     </h2>
 
                     <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                        Choose how WEARCIRCUIT looks on your device.
-                        Your display preference can be changed at any time.
+                        Choose how WEARCIRCUIT looks on your device. Your
+                        display preference can be changed at any time.
                     </p>
                 </div>
 

@@ -50,9 +50,7 @@ export default function AppearanceToggleTab({
                     >
                         <Icon className="h-4 w-4" />
 
-                        <span className="ml-1.5 text-sm">
-                            {label}
-                        </span>
+                        <span className="ml-1.5 text-sm">{label}</span>
                     </button>
                 );
             })}
