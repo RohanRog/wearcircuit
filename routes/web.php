@@ -30,11 +30,9 @@ Route::middleware('auth')->group(function () {
         '/orders',
         [\App\Http\Controllers\OrderController::class, 'index']
     )->name('orders.index');
-});
 
-// Protected dashboard
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::inertia('dashboard', 'dashboard')->name('dashboard');
+    // Dashboard - login required, email verification not mandatory
+    Route::inertia('/dashboard', 'dashboard')->name('dashboard');
 });
 
 // Settings

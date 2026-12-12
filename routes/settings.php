@@ -5,27 +5,53 @@ use App\Http\Controllers\Settings\SecurityController;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Support\Facades\Route;
 
+// All account settings require login, but not email verification.
 Route::middleware(['auth'])->group(function () {
+
+    // Settings homepage
     Route::redirect('settings', '/settings/profile');
 
-    Route::get('settings/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('settings/profile', [ProfileController::class, 'update'])->name('profile.update');
-});
+    // Profile settings
+    Route::get(
+        'settings/profile',
+        [ProfileController::class, 'edit']
+    )->name('profile.edit');
 
-Route::middleware(['auth', 'verified'])->group(function () {
-    Route::delete('settings/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::patch(
+        'settings/profile',
+        [ProfileController::class, 'update']
+    )->name('profile.update');
 
-    Route::get('settings/security', [SecurityController::class, 'edit'])
+    // Account deletion
+    Route::delete(
+        'settings/profile',
+        [ProfileController::class, 'destroy']
+    )->name('profile.destroy');
+
+    // Security settings
+    Route::get(
+        'settings/security',
+        [SecurityController::class, 'edit']
+    )
         ->middleware(RequirePassword::class)
         ->name('security.edit');
 
-    Route::put('settings/password', [SecurityController::class, 'update'])
+    // Password updates
+    Route::put(
+        'settings/password',
+        [SecurityController::class, 'update']
+    )
         ->middleware('throttle:6,1')
         ->name('user-password.update');
 
-    Route::inertia('settings/appearance', 'settings/appearance')->name('appearance.edit');
+    // Appearance settings
+    Route::inertia(
+        'settings/appearance',
+        'settings/appearance'
+    )->name('appearance.edit');
 });
 
+// Passkey discovery endpoint
 Route::get('.well-known/passkey-endpoints', function () {
     return response()->json([
         'enroll' => route('security.edit'),

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Head } from '@inertiajs/react';
+import { useEffect, useMemo, useState } from 'react';
+import { Head, Link } from '@inertiajs/react';
 
 const CART_KEY = 'fitmarket_cart';
 
@@ -56,18 +56,57 @@ function formatPrice(price: number, currency: string): string {
     return new Intl.NumberFormat('en-IE', {
         style: 'currency',
         currency,
-    }).format(price);
+    }).format(Number(price));
 }
 
-function getCategoryEmoji(category: string): string {
-    const emojis: Record<string, string> = {
-        Running: '\u{1F3C3}',
-        Workout: '\u{1F4AA}',
-        Smartwatch: '\u231A',
-        'Fitness Apps': '\u{1F4CA}',
-    };
+function categoryLabel(category: string): string {
+    return category === 'Fitness Apps' ? 'FITNESS APP' : category.toUpperCase();
+}
 
-    return emojis[category] ?? '\u2726';
+function WatchArtwork() {
+    return (
+        <div className="relative flex min-h-[360px] items-center justify-center overflow-hidden rounded-[2rem] bg-[#315CFF] p-8 sm:min-h-[440px]">
+            <div className="absolute -left-16 -top-20 h-64 w-64 rounded-full border-[34px] border-white/10" />
+            <div className="absolute -bottom-28 -right-14 h-80 w-80 rounded-full bg-[#24C8D6]/40 blur-2xl" />
+            <div className="absolute right-10 top-10 h-24 w-24 rounded-full bg-[#CEFA55] blur-2xl" />
+
+            <div className="relative z-10 flex flex-col items-center">
+                <div className="relative flex h-[255px] w-[170px] items-center justify-center rounded-[3rem] bg-[#151A32] shadow-[0_35px_80px_rgba(9,18,57,0.45)] ring-4 ring-white/20">
+                    <div className="absolute -top-20 h-28 w-20 rounded-t-2xl bg-[#151A32] ring-4 ring-white/10" />
+                    <div className="absolute -bottom-20 h-28 w-20 rounded-b-2xl bg-[#151A32] ring-4 ring-white/10" />
+
+                    <div className="relative z-10 flex h-[218px] w-[145px] flex-col items-center justify-center rounded-[2.4rem] border border-white/20 bg-gradient-to-br from-[#18254E] via-[#17213E] to-[#0B1022] text-white">
+                        <span className="text-[11px] font-semibold tracking-[0.3em] text-[#24C8D6]">
+                            WEARCIRCUIT
+                        </span>
+
+                        <span className="mt-3 text-5xl font-black tracking-tight">
+                            09:41
+                        </span>
+
+                        <div className="mt-4 flex items-center gap-2">
+                            <span className="h-2 w-2 rounded-full bg-[#CEFA55]" />
+                            <span className="text-xs text-white/70">
+                                READY TO MOVE
+                            </span>
+                        </div>
+
+                        <div className="mt-5 h-1.5 w-16 rounded-full bg-[#24C8D6]" />
+                    </div>
+
+                    <span className="absolute -right-2 top-20 h-10 w-2 rounded-r-full bg-[#29355C]" />
+                </div>
+
+                <span className="mt-28 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-xs font-bold tracking-[0.18em] text-white backdrop-blur">
+                    FIND YOUR DEVICE MATCH
+                </span>
+            </div>
+
+            <span className="absolute bottom-7 left-7 text-xs font-semibold tracking-[0.2em] text-white/70">
+                MOVE BETTER. MATCH SMARTER.
+            </span>
+        </div>
+    );
 }
 
 export default function ProductDetails({ slug }: Props) {
@@ -88,32 +127,33 @@ export default function ProductDetails({ slug }: Props) {
                 const response = await fetch(
                     `/api/products/${encodeURIComponent(slug)}`,
                     {
-                        headers: {
-                            Accept: 'application/json',
-                        },
+                        headers: { Accept: 'application/json' },
                         signal: controller.signal,
                     },
                 );
 
                 if (response.status === 404) {
-                    throw new Error('Product not found.');
+                    throw new Error('We could not find this product.');
                 }
 
                 if (!response.ok) {
-                    throw new Error('Unable to load product details.');
+                    throw new Error(
+                        'Unable to load product details. Please try again.',
+                    );
                 }
 
                 const result: { data: Product } = await response.json();
 
                 setProduct(result.data);
 
-                const firstAvailableOffer =
-                    result.data.offers?.find((offer) => offer.stock > 0);
+                const firstAvailable = result.data.offers?.find(
+                    (offer) => offer.stock > 0,
+                );
 
                 setSelectedOfferId(
-                    firstAvailableOffer?.id ??
-                        result.data.offers?.[0]?.id ??
-                        null,
+                    firstAvailable?.id ??
+                    result.data.offers?.[0]?.id ??
+                    null,
                 );
             } catch (err) {
                 if (!controller.signal.aborted) {
@@ -139,30 +179,38 @@ export default function ProductDetails({ slug }: Props) {
         (offer) => offer.id === selectedOfferId,
     );
 
-    const compatibleDevices =
-        product?.compatibilities.filter((item) => item.is_compatible) ?? [];
+    const compatibleDevices = useMemo(
+        () =>
+            product?.compatibilities.filter(
+                (item) => item.is_compatible,
+            ) ?? [],
+        [product],
+    );
+
+    const compatibleBrands = [
+        ...new Set(compatibleDevices.map((device) => device.brand)),
+    ];
 
     function addToCart() {
         if (!product || !selectedOffer) {
-            setCartMessage('Please select a seller offer first.');
+            setCartMessage('Choose an available seller offer first.');
             return;
         }
 
         if (selectedOffer.stock <= 0) {
-            setCartMessage('This seller offer is out of stock.');
+            setCartMessage('This seller offer is currently out of stock.');
             return;
         }
 
         try {
             const savedCart = localStorage.getItem(CART_KEY);
-
             let cart: CartItem[] = [];
 
             if (savedCart) {
-                const parsed = JSON.parse(savedCart);
+                const parsed: unknown = JSON.parse(savedCart);
 
                 if (Array.isArray(parsed)) {
-                    cart = parsed;
+                    cart = parsed as CartItem[];
                 }
             }
 
@@ -170,18 +218,15 @@ export default function ProductDetails({ slug }: Props) {
                 (item) => item.offer_id === selectedOffer.id,
             );
 
-            const maximumQuantity = Math.min(
-                10,
-                selectedOffer.stock,
-            );
+            const maxQuantity = Math.min(10, selectedOffer.stock);
 
             if (existingIndex >= 0) {
-                const existingQuantity =
+                const currentQuantity =
                     Number(cart[existingIndex].quantity) || 1;
 
-                if (existingQuantity >= maximumQuantity) {
+                if (currentQuantity >= maxQuantity) {
                     setCartMessage(
-                        `Maximum available quantity is ${maximumQuantity}.`,
+                        `Maximum available quantity is ${maxQuantity}.`,
                     );
                     return;
                 }
@@ -193,7 +238,7 @@ export default function ProductDetails({ slug }: Props) {
                     seller_name: selectedOffer.seller.name,
                     unit_price: selectedOffer.price,
                     currency: selectedOffer.currency,
-                    quantity: existingQuantity + 1,
+                    quantity: currentQuantity + 1,
                 };
             } else {
                 cart.push({
@@ -210,7 +255,7 @@ export default function ProductDetails({ slug }: Props) {
             localStorage.setItem(CART_KEY, JSON.stringify(cart));
 
             setCartMessage(
-                `${product.name} was successfully added to your cart.`,
+                `${product.name} has been added to your cart.`,
             );
         } catch {
             setCartMessage(
@@ -221,336 +266,344 @@ export default function ProductDetails({ slug }: Props) {
 
     if (loading) {
         return (
-            <div className="flex min-h-screen items-center justify-center bg-[#0b0b13] text-white">
-                <Head title="Loading product | FitMarket" />
-                <p className="text-lg text-gray-400">
-                    Loading product details...
-                </p>
-            </div>
+            <main className="flex min-h-screen items-center justify-center bg-background px-5 text-foreground">
+                <Head title="Loading product | WEARCIRCUIT" />
+
+                <div className="text-center">
+                    <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#315CFF]/20 border-t-[#315CFF]" />
+
+                    <p className="mt-4 text-sm font-semibold text-muted-foreground">
+                        Preparing your product details...
+                    </p>
+                </div>
+            </main>
         );
     }
 
     if (error || !product) {
         return (
-            <div className="flex min-h-screen flex-col items-center justify-center bg-[#0b0b13] px-5 text-white">
-                <Head title="Product unavailable | FitMarket" />
-                <span className="text-6xl">{'\u{1F50D}'}</span>
+            <main className="flex min-h-screen flex-col items-center justify-center bg-background px-5 text-center text-foreground">
+                <Head title="Product unavailable | WEARCIRCUIT" />
 
-                <h1 className="mt-5 text-3xl font-black">
+                <span className="flex h-20 w-20 items-center justify-center rounded-3xl bg-primary/10 text-4xl text-primary">
+                    ✦
+                </span>
+
+                <h1 className="mt-6 text-3xl font-black">
                     Product unavailable
                 </h1>
 
-                <p className="mt-3 text-gray-400">
+                <p className="mt-3 max-w-md text-muted-foreground">
                     {error || 'We could not find this product.'}
                 </p>
 
-                <a
+                <Link
                     href="/"
-                    className="mt-7 rounded-xl bg-violet-600 px-6 py-3 font-bold hover:bg-violet-500"
+                    className="mt-7 rounded-xl bg-[#315CFF] px-6 py-3 font-bold text-white transition hover:bg-[#2449D8]"
                 >
-                    Return to FitMarket
-                </a>
-            </div>
+                    Back to WEARCIRCUIT
+                </Link>
+            </main>
         );
     }
 
-    const compatibleBrands = [
-        ...new Set(compatibleDevices.map((device) => device.brand)),
-    ];
-
     return (
         <>
-            <Head title={`${product.name} | FitMarket`} />
+            <Head title={`${product.name} | WEARCIRCUIT`} />
 
-            <div className="min-h-screen bg-[#0b0b13] text-white">
-                {/* Navigation */}
-                <header className="border-b border-white/10 bg-[#0b0b13]">
-                    <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 lg:px-8">
-                        <a href="/" className="flex items-center gap-2">
-                            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-600 text-xl font-black">
-                                F
+            <div className="min-h-screen bg-background text-foreground">
+                {/* Header */}
+                <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-xl">
+                    <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-4 lg:px-8">
+                        <Link href="/" className="flex items-center gap-3">
+                            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#315CFF] text-xl font-black text-white">
+                                W
                             </span>
 
-                            <span className="text-xl font-black">
-                                FIT
-                                <span className="text-violet-400">
-                                    MARKET
-                                </span>
+                            <span className="text-lg font-black tracking-tight">
+                                WEAR<span className="text-[#315CFF]">CIRCUIT</span>
                             </span>
-                        </a>
+                        </Link>
 
-                        <nav className="flex items-center gap-5 text-sm text-gray-400">
-                            <a href="/" className="hover:text-white">
-                                Home
-                            </a>
+                        <nav className="flex items-center gap-3 text-sm font-semibold sm:gap-6">
+                            <Link
+                                href="/"
+                                className="hidden text-muted-foreground transition hover:text-[#315CFF] sm:inline"
+                            >
+                                Discover
+                            </Link>
 
-                            <a href="/#store" className="hover:text-white">
-                                Store
-                            </a>
+                            <Link
+                                href="/#store"
+                                className="hidden text-muted-foreground transition hover:text-[#315CFF] sm:inline"
+                            >
+                                Marketplace
+                            </Link>
 
-                            <a
+                            <Link
+                                href="/orders"
+                                className="hidden text-muted-foreground transition hover:text-[#315CFF] sm:inline"
+                            >
+                                My orders
+                            </Link>
+
+                            <Link
                                 href="/cart"
-                                className="font-bold text-violet-300 hover:text-violet-200"
+                                className="rounded-xl bg-[#CEFA55] px-4 py-2.5 font-bold text-[#151A32] transition hover:bg-[#BCEB3D]"
                             >
                                 Cart
-                            </a>
-
-                            <a href="/login" className="hover:text-white">
-                                Log in
-                            </a>
+                            </Link>
                         </nav>
                     </div>
                 </header>
 
-                <main className="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+                <main className="mx-auto max-w-7xl px-5 py-8 lg:px-8 lg:py-12">
                     {/* Breadcrumb */}
-                    <div className="mb-9 text-sm text-gray-500">
-                        <a href="/" className="hover:text-white">
+                    <div className="mb-8 flex flex-wrap items-center gap-2 text-sm font-medium text-muted-foreground">
+                        <Link
+                            href="/"
+                            className="transition hover:text-[#315CFF]"
+                        >
                             Home
-                        </a>
+                        </Link>
 
-                        <span className="mx-2">/</span>
+                        <span>/</span>
 
-                        <a href="/#store" className="hover:text-white">
-                            Store
-                        </a>
+                        <Link
+                            href="/#store"
+                            className="transition hover:text-[#315CFF]"
+                        >
+                            Marketplace
+                        </Link>
 
-                        <span className="mx-2">/</span>
+                        <span>/</span>
 
-                        <span className="text-violet-400">
+                        <span className="text-[#315CFF]">
                             {product.category}
                         </span>
                     </div>
 
-                    {/* Product overview */}
-                    <section className="grid gap-10 lg:grid-cols-2">
-                        {/* Product artwork */}
-                        <div className="overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-violet-700/40 to-blue-950/60 p-10">
-                            <div className="flex min-h-72 flex-col items-center justify-center text-center">
-                                <span className="text-9xl">
-                                    {getCategoryEmoji(product.category)}
+                    {/* Main product information */}
+                    <section className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+                        <WatchArtwork />
+
+                        <div className="py-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                                <span className="rounded-full bg-primary/10 px-3 py-1.5 text-[11px] font-black tracking-[0.15em] text-primary">
+                                    {categoryLabel(product.category)}
                                 </span>
 
-                                <span className="mt-8 rounded-full border border-white/20 bg-black/20 px-4 py-2 text-xs font-bold tracking-wider text-violet-200">
-                                    {product.category.toUpperCase()}
-                                </span>
-
-                                <p className="mt-4 text-sm text-gray-300">
-                                    Digital fitness product
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Product information */}
-                        <div className="flex flex-col justify-center">
-                            <div className="mb-4 flex flex-wrap gap-2">
-                                <span className="rounded-full bg-violet-500/15 px-3 py-1 text-xs font-bold text-violet-300">
-                                    FITMARKET
-                                </span>
-
-                                <span className="rounded-full bg-green-500/10 px-3 py-1 text-xs font-bold text-green-400">
+                                <span className="rounded-full bg-[#24C8D6]/15 px-3 py-1.5 text-[11px] font-black tracking-[0.12em] text-teal-700 dark:text-teal-300">
                                     DIGITAL PRODUCT
                                 </span>
                             </div>
 
-                            <h1 className="text-4xl font-black leading-tight md:text-5xl">
+                            <h1 className="mt-5 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
                                 {product.name}
                             </h1>
 
-                            <p className="mt-5 leading-8 text-gray-400">
+                            <p className="mt-5 max-w-xl text-lg leading-8 text-muted-foreground">
                                 {product.description}
                             </p>
 
-                            {product.short_description && (
-                                <p className="mt-4 text-sm text-gray-500">
-                                    {product.short_description}
-                                </p>
-                            )}
+                            {product.short_description &&
+                                product.short_description !== product.description && (
+                                    <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                                        {product.short_description}
+                                    </p>
+                                )}
 
-                            <div className="mt-8 grid grid-cols-2 gap-4">
-                                <div className="rounded-xl border border-white/10 bg-[#171625] p-4">
-                                    <p className="text-xs text-gray-500">
+                            <div className="mt-8 grid max-w-md grid-cols-2 gap-3">
+                                <div className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm">
+                                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                         Starting from
                                     </p>
 
-                                    <p className="mt-1 text-3xl font-black text-violet-300">
+                                    <p className="mt-2 text-2xl font-black text-[#315CFF]">
                                         {product.starting_price !== null
-                                            ? formatPrice(
-                                                  product.starting_price,
-                                                  'EUR',
-                                              )
+                                            ? formatPrice(product.starting_price, 'EUR')
                                             : 'Unavailable'}
                                     </p>
                                 </div>
 
-                                <div className="rounded-xl border border-white/10 bg-[#171625] p-4">
-                                    <p className="text-xs text-gray-500">
+                                <div className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm">
+                                    <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                                         Seller offers
                                     </p>
 
-                                    <p className="mt-1 text-3xl font-black">
+                                    <p className="mt-2 text-2xl font-black">
                                         {product.offers.length}
                                     </p>
                                 </div>
                             </div>
 
-                            <a
-                                href="#seller-comparison"
-                                className="mt-7 inline-flex justify-center rounded-xl bg-violet-600 px-7 py-4 font-bold transition hover:bg-violet-500"
-                            >
-                                Compare seller offers {'\u2193'}
-                            </a>
+                            <div className="mt-8 flex flex-wrap gap-3">
+                                <a
+                                    href="#seller-offers"
+                                    className="rounded-xl bg-[#315CFF] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#315CFF]/20 transition hover:-translate-y-0.5 hover:bg-[#2449D8]"
+                                >
+                                    Compare offers <span aria-hidden="true">↓</span>
+                                </a>
+
+                                <a
+                                    href="#device-match"
+                                    className="rounded-xl border border-border bg-card px-6 py-3.5 text-sm font-bold text-card-foreground transition hover:border-[#315CFF] hover:text-[#315CFF]"
+                                >
+                                    Check compatibility
+                                </a>
+                            </div>
+
+                            <p className="mt-5 text-xs text-muted-foreground">
+                                Marketplace sample data is provided for demonstration purposes.
+                            </p>
                         </div>
                     </section>
 
                     {/* Seller comparison */}
-                    <section id="seller-comparison" className="mt-20">
-                        <div className="mb-7">
-                            <p className="text-sm font-bold uppercase tracking-widest text-violet-400">
-                                MARKETPLACE OFFERS
-                            </p>
+                    <section
+                        id="seller-offers"
+                        className="scroll-mt-24 py-16 lg:py-20"
+                    >
+                        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+                            <div>
+                                <p className="text-xs font-black tracking-[0.2em] text-[#315CFF]">
+                                    MARKETPLACE COMPARISON
+                                </p>
 
-                            <h2 className="mt-2 text-3xl font-black">
-                                Compare sellers
-                            </h2>
+                                <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
+                                    Choose your seller
+                                </h2>
 
-                            <p className="mt-2 text-sm text-gray-400">
-                                Compare available demonstration offers before
-                                selecting a seller.
-                            </p>
-                        </div>
-
-                        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#151420]">
-                            {/* Table header */}
-                            <div className="hidden grid-cols-4 border-b border-white/10 bg-white/5 px-6 py-4 text-xs font-bold uppercase tracking-wider text-gray-500 md:grid">
-                                <span>Seller</span>
-                                <span>Rating</span>
-                                <span>Availability</span>
-                                <span>Price</span>
+                                <p className="mt-2 text-muted-foreground">
+                                    Compare price, seller rating and availability before adding the offer.
+                                </p>
                             </div>
 
-                            {product.offers.map((offer, index) => {
-                                const selected =
-                                    offer.id === selectedOfferId;
+                            <span className="rounded-full bg-[#CEFA55]/60 px-4 py-2 text-xs font-black text-[#34420B]">
+                                {product.offers.length} OFFERS FOUND
+                            </span>
+                        </div>
 
+                        <div className="grid gap-4 lg:grid-cols-3">
+                            {product.offers.map((offer, index) => {
+                                const selected = offer.id === selectedOfferId;
                                 const cheapest = index === 0;
 
                                 return (
                                     <button
-                                        type="button"
                                         key={offer.id}
+                                        type="button"
                                         onClick={() => {
                                             setSelectedOfferId(offer.id);
                                             setCartMessage('');
                                         }}
                                         disabled={offer.stock <= 0}
-                                        className={`grid w-full gap-3 border-b border-white/10 px-6 py-5 text-left transition last:border-b-0 md:grid-cols-4 md:items-center ${
+                                        aria-pressed={selected}
+                                        className={`relative rounded-2xl border p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 ${
                                             selected
-                                                ? 'bg-violet-600/15 ring-1 ring-inset ring-violet-500'
-                                                : 'hover:bg-white/5'
-                                        } disabled:cursor-not-allowed disabled:opacity-50`}
+                                                ? 'border-[#315CFF] bg-primary/5 text-card-foreground ring-2 ring-[#315CFF]/20'
+                                                : 'border-border bg-card text-card-foreground'
+                                        }`}
                                     >
-                                        <div>
-                                            <p className="font-bold">
-                                                {offer.seller.name}
-                                            </p>
+                                        {cheapest && (
+                                            <span className="absolute -top-3 left-5 rounded-full bg-[#CEFA55] px-3 py-1 text-[10px] font-black tracking-wider text-[#34420B]">
+                                                LOWEST PRICE
+                                            </span>
+                                        )}
 
-                                            <div className="mt-1 flex flex-wrap gap-2">
-                                                {cheapest && (
-                                                    <span className="text-[10px] font-bold text-green-400">
-                                                        LOWEST PRICE
-                                                    </span>
-                                                )}
+                                        <div className="flex items-start justify-between gap-3">
+                                            <div>
+                                                <p className="text-lg font-black">
+                                                    {offer.seller.name}
+                                                </p>
 
-                                                {selected && (
-                                                    <span className="text-[10px] font-bold text-violet-300">
-                                                        SELECTED
-                                                    </span>
-                                                )}
+                                                <p className="mt-1 text-xs text-muted-foreground">
+                                                    Marketplace seller
+                                                </p>
+                                            </div>
+
+                                            <span
+                                                className={`rounded-full px-3 py-1 text-xs font-bold ${
+                                                    selected
+                                                        ? 'bg-[#315CFF] text-white'
+                                                        : 'bg-muted text-muted-foreground'
+                                                }`}
+                                            >
+                                                {selected ? 'Selected' : 'Select'}
+                                            </span>
+                                        </div>
+
+                                        <div className="mt-6 flex items-center gap-2">
+                                            <span className="text-amber-500">★</span>
+
+                                            <span className="font-bold">
+                                                {Number(offer.seller.rating).toFixed(1)}
+                                            </span>
+
+                                            <span className="text-xs text-muted-foreground">
+                                                ({offer.seller.review_count} sample reviews)
+                                            </span>
+                                        </div>
+
+                                        <div className="mt-5 flex items-center justify-between border-t border-border pt-5">
+                                            <div>
+                                                <p className="text-xs font-semibold text-muted-foreground">
+                                                    Offer price
+                                                </p>
+
+                                                <p className="mt-1 text-2xl font-black text-[#315CFF]">
+                                                    {formatPrice(offer.price, offer.currency)}
+                                                </p>
+                                            </div>
+
+                                            <div className="text-right">
+                                                <p
+                                                    className={`text-xs font-bold ${
+                                                        offer.stock > 0
+                                                            ? 'text-emerald-600 dark:text-emerald-400'
+                                                            : 'text-red-600 dark:text-red-400'
+                                                    }`}
+                                                >
+                                                    {offer.stock > 0
+                                                        ? 'In stock'
+                                                        : 'Out of stock'}
+                                                </p>
+
+                                                <p className="mt-1 text-xs text-muted-foreground">
+                                                    {offer.stock} available
+                                                </p>
                                             </div>
                                         </div>
 
-                                        <div>
-                                            <span className="text-sm text-yellow-400">
-                                                {'\u2605'}{' '}
-                                                {Number(
-                                                    offer.seller.rating,
-                                                ).toFixed(1)}
-                                            </span>
-
-                                            <p className="mt-1 text-xs text-gray-500">
-                                                {offer.seller.review_count}{' '}
-                                                sample reviews
-                                            </p>
-                                        </div>
-
-                                        <div>
-                                            <span
-                                                className={`text-sm ${
-                                                    offer.stock > 0
-                                                        ? 'text-green-400'
-                                                        : 'text-red-400'
-                                                }`}
-                                            >
-                                                {offer.stock > 0
-                                                    ? 'Available'
-                                                    : 'Out of stock'}
-                                            </span>
-
-                                            <p className="mt-1 text-xs text-gray-500">
-                                                {offer.delivery_type ===
-                                                'instant'
-                                                    ? 'Instant delivery'
-                                                    : offer.delivery_type}
-                                            </p>
-                                        </div>
-
-                                        <div className="flex items-center justify-between gap-3">
-                                            <span className="text-xl font-black">
-                                                {formatPrice(
-                                                    offer.price,
-                                                    offer.currency,
-                                                )}
-                                            </span>
-
-                                            <span
-                                                className={`rounded-lg px-3 py-2 text-xs font-bold ${
-                                                    selected
-                                                        ? 'bg-violet-600 text-white'
-                                                        : 'bg-white/10 text-gray-300'
-                                                }`}
-                                            >
-                                                {selected
-                                                    ? 'Selected'
-                                                    : 'Select'}
-                                            </span>
-                                        </div>
+                                        <p className="mt-4 rounded-lg bg-muted px-3 py-2 text-xs font-semibold text-muted-foreground">
+                                            {offer.delivery_type === 'instant'
+                                                ? 'Instant digital delivery'
+                                                : offer.delivery_type}
+                                        </p>
                                     </button>
                                 );
                             })}
                         </div>
 
-                        {/* Selected offer and add to cart */}
+                        {/* Selected seller */}
                         {selectedOffer && (
-                            <div className="mt-6 rounded-2xl border border-violet-500/30 bg-violet-500/10 p-6">
-                                <p className="text-xs font-bold uppercase tracking-wider text-violet-300">
-                                    Your selected offer
-                                </p>
-
-                                <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+                            <div className="mt-6 rounded-3xl bg-[#151A32] p-6 text-white shadow-xl sm:p-8">
+                                <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                                     <div>
-                                        <p className="text-lg font-bold">
-                                            {selectedOffer.seller.name}
+                                        <p className="text-xs font-black tracking-[0.18em] text-[#24C8D6]">
+                                            YOUR SELECTED OFFER
                                         </p>
 
-                                        <p className="mt-1 text-sm text-gray-400">
+                                        <h3 className="mt-2 text-2xl font-black">
+                                            {selectedOffer.seller.name}
+                                        </h3>
+
+                                        <p className="mt-1 text-sm text-white/60">
                                             {formatPrice(
                                                 selectedOffer.price,
                                                 selectedOffer.currency,
                                             )}
-                                        </p>
-
-                                        <p className="mt-1 text-xs text-gray-500">
+                                            {' · '}
                                             {selectedOffer.stock} available
                                         </p>
                                     </div>
@@ -559,44 +612,39 @@ export default function ProductDetails({ slug }: Props) {
                                         <button
                                             type="button"
                                             onClick={addToCart}
-                                            disabled={
-                                                selectedOffer.stock <= 0
-                                            }
-                                            className="rounded-xl bg-violet-600 px-6 py-3 font-bold transition hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
+                                            disabled={selectedOffer.stock <= 0}
+                                            className="rounded-xl bg-[#CEFA55] px-6 py-3.5 text-sm font-black text-[#151A32] transition hover:-translate-y-0.5 hover:bg-[#BCEB3D] disabled:cursor-not-allowed disabled:opacity-50"
                                         >
-                                            Add to Cart
+                                            Add to cart +
                                         </button>
 
-                                        <a
+                                        <Link
                                             href="/cart"
-                                            className="rounded-xl border border-white/20 px-6 py-3 font-bold transition hover:bg-white/10"
+                                            className="rounded-xl border border-white/25 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white/10"
                                         >
-                                            View Cart
-                                        </a>
+                                            View cart
+                                        </Link>
                                     </div>
                                 </div>
 
                                 {cartMessage && (
                                     <div
-                                        className={`mt-5 rounded-xl border p-4 text-sm ${
-                                            cartMessage.includes(
-                                                'successfully',
-                                            )
-                                                ? 'border-green-500/30 bg-green-500/10 text-green-300'
-                                                : 'border-yellow-500/30 bg-yellow-500/10 text-yellow-200'
+                                        className={`mt-5 rounded-xl px-4 py-3 text-sm font-semibold ${
+                                            cartMessage.includes('added')
+                                                ? 'bg-[#CEFA55]/15 text-[#E4FFA0]'
+                                                : 'bg-[#FF705F]/15 text-[#FFB5AA]'
                                         }`}
+                                        role="status"
                                     >
-                                        {cartMessage}
+                                        {cartMessage}{' '}
 
-                                        {cartMessage.includes(
-                                            'successfully',
-                                        ) && (
-                                            <a
+                                        {cartMessage.includes('added') && (
+                                            <Link
                                                 href="/cart"
-                                                className="ml-2 font-bold underline"
+                                                className="underline underline-offset-2"
                                             >
-                                                Go to cart
-                                            </a>
+                                                Open cart
+                                            </Link>
                                         )}
                                     </div>
                                 )}
@@ -605,97 +653,121 @@ export default function ProductDetails({ slug }: Props) {
                     </section>
 
                     {/* Device compatibility */}
-                    <section className="mt-20">
-                        <div className="mb-7">
-                            <p className="text-sm font-bold uppercase tracking-widest text-violet-400">
-                                SMART DEVICE COMPATIBILITY
-                            </p>
+                    <section
+                        id="device-match"
+                        className="scroll-mt-24 rounded-[2rem] border border-border bg-card p-6 text-card-foreground shadow-sm sm:p-9 lg:p-10"
+                    >
+                        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+                            <div>
+                                <p className="text-xs font-black tracking-[0.2em] text-teal-700 dark:text-teal-300">
+                                    DEVICE MATCH
+                                </p>
 
-                            <h2 className="mt-2 text-3xl font-black">
-                                Supported devices
-                            </h2>
+                                <h2 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
+                                    Will it work with your wearable?
+                                </h2>
 
-                            <p className="mt-2 text-sm text-gray-400">
-                                Device models listed in this product's
-                                compatibility records.
-                            </p>
+                                <p className="mt-3 max-w-2xl text-muted-foreground">
+                                    Review the device models recorded as compatible with this product.
+                                </p>
+                            </div>
+
+                            <span className="w-fit rounded-full bg-[#24C8D6]/15 px-4 py-2 text-xs font-black text-teal-700 dark:text-teal-300">
+                                {compatibleDevices.length} COMPATIBLE MODELS LISTED
+                            </span>
                         </div>
 
                         {compatibleDevices.length > 0 ? (
-                            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                                 {compatibleDevices.map((device) => (
-                                    <div
+                                    <article
                                         key={`${device.brand}-${device.model}`}
-                                        className="rounded-xl border border-white/10 bg-[#171625] p-5"
+                                        className="rounded-2xl border border-border bg-muted/40 p-5 transition hover:border-[#24C8D6]"
                                     >
-                                        <div className="flex items-center justify-between">
-                                            <span className="text-3xl">
-                                                {'\u231A'}
+                                        <div className="flex items-center justify-between gap-2">
+                                            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-2xl">
+                                                ⌚
                                             </span>
 
-                                            <span className="rounded-full bg-green-500/10 px-3 py-1 text-xs font-bold text-green-400">
-                                                Listed compatible
+                                            <span className="rounded-full bg-[#CEFA55]/60 px-3 py-1 text-[10px] font-black text-[#34420B]">
+                                                LISTED MATCH
                                             </span>
                                         </div>
 
-                                        <h3 className="mt-4 text-lg font-bold">
+                                        <h3 className="mt-5 text-lg font-black">
                                             {device.model}
                                         </h3>
 
-                                        <p className="mt-1 text-sm text-gray-400">
+                                        <p className="mt-1 text-sm font-semibold text-[#315CFF]">
                                             {device.brand}
                                         </p>
 
                                         {device.operating_system && (
-                                            <p className="mt-2 text-xs text-gray-500">
-                                                {device.operating_system}
+                                            <p className="mt-3 text-xs text-muted-foreground">
+                                                Operating system: {device.operating_system}
                                             </p>
                                         )}
 
                                         {device.notes && (
-                                            <p className="mt-3 text-xs leading-5 text-gray-400">
+                                            <p className="mt-3 text-sm leading-6 text-muted-foreground">
                                                 {device.notes}
                                             </p>
                                         )}
-                                    </div>
+                                    </article>
                                 ))}
                             </div>
                         ) : (
-                            <p className="rounded-xl border border-white/10 bg-[#171625] p-5 text-gray-400">
-                                No device compatibility information is
-                                currently available.
-                            </p>
+                            <div className="mt-8 rounded-2xl bg-muted p-6 text-sm text-muted-foreground">
+                                No compatible device models are currently listed for this product.
+                            </div>
                         )}
 
-                        <div className="mt-5 rounded-xl border border-yellow-500/20 bg-yellow-500/5 p-4 text-sm leading-6 text-yellow-200/80">
-                            Compatibility information is fictional
-                            demonstration data. It has not been independently
-                            verified by device manufacturers. A device not
-                            listed here should be treated as unverified, not
-                            automatically incompatible.
+                        <div className="mt-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm leading-6 text-amber-800 dark:text-amber-200">
+                            Compatibility information is fictional demonstration data and has not been independently verified by device manufacturers. A device not listed here should be treated as unverified, not automatically incompatible.
                         </div>
 
-                        <p className="mt-4 text-xs text-gray-500">
-                            Compatible brands:{' '}
-                            {compatibleBrands.join(', ') || 'Not specified'}
+                        <p className="mt-4 text-xs text-muted-foreground">
+                            Compatible brands: {compatibleBrands.join(', ') || 'Not specified'}
                         </p>
                     </section>
 
-                    {/* Footer */}
-                    <footer className="mt-20 border-t border-white/10 py-8">
-                        <a
-                            href="/"
-                            className="text-sm font-bold text-violet-400 hover:text-violet-300"
-                        >
-                            {'\u2190'} Back to FitMarket
-                        </a>
+                    {/* Continue exploring */}
+                    <section className="mt-14 flex flex-col items-start justify-between gap-5 rounded-3xl border border-[#24C8D6]/20 bg-[#24C8D6]/10 p-6 sm:flex-row sm:items-center sm:p-8">
+                        <div>
+                            <p className="text-xs font-black tracking-[0.18em] text-teal-700 dark:text-teal-300">
+                                KEEP EXPLORING
+                            </p>
 
-                        <p className="mt-5 text-xs text-gray-500">
-                            {'\u00A9'} 2026 FitMarket. Demonstration
-                            marketplace project.
-                        </p>
-                    </footer>
+                            <h2 className="mt-2 text-2xl font-black">
+                                Find your next upgrade.
+                            </h2>
+
+                            <p className="mt-2 text-sm text-muted-foreground">
+                                Discover more products selected for your active life.
+                            </p>
+                        </div>
+
+                        <Link
+                            href="/#store"
+                            className="shrink-0 rounded-xl bg-[#315CFF] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#2449D8]"
+                        >
+                            Explore marketplace →
+                        </Link>
+                    </section>
                 </main>
+
+                {/* Footer */}
+                <footer className="mt-16 border-t border-border bg-background">
+                    <div className="mx-auto flex max-w-7xl flex-col justify-between gap-4 px-5 py-8 sm:flex-row sm:items-center lg:px-8">
+                        <Link href="/" className="text-lg font-black">
+                            WEAR<span className="text-[#315CFF]">CIRCUIT</span>
+                        </Link>
+
+                        <p className="text-xs text-muted-foreground">
+                            Your tech. Your training. All in sync. · Demonstration marketplace
+                        </p>
+                    </div>
+                </footer>
             </div>
         </>
     );

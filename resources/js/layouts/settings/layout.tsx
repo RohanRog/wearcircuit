@@ -1,78 +1,117 @@
 import { Link } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
-import Heading from '@/components/heading';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
+import { UserRound, ShieldCheck, Palette } from 'lucide-react';
+
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn, toUrl } from '@/lib/utils';
 import { edit as editAppearance } from '@/routes/appearance';
 import { edit } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
-import type { NavItem } from '@/types';
 
-const sidebarNavItems: NavItem[] = [
+const sidebarNavItems = [
     {
         title: 'Profile',
+        description: 'Personal information',
         href: edit(),
-        icon: null,
+        icon: UserRound,
     },
     {
         title: 'Security',
+        description: 'Password and protection',
         href: editSecurity(),
-        icon: null,
+        icon: ShieldCheck,
     },
     {
         title: 'Appearance',
+        description: 'Display preferences',
         href: editAppearance(),
-        icon: null,
+        icon: Palette,
     },
 ];
 
-export default function SettingsLayout({ children }: PropsWithChildren) {
+export default function SettingsLayout({
+    children,
+}: PropsWithChildren) {
     const { isCurrentOrParentUrl } = useCurrentUrl();
 
     return (
-        <div className="px-4 py-6">
-            <Heading
-                title="Settings"
-                description="Manage your profile and account settings"
-            />
+        <main className="min-h-full bg-background p-4 text-foreground sm:p-7 lg:p-9">
+            {/* Settings heading */}
+            <div className="mb-8">
+                <p className="text-xs font-black uppercase tracking-[0.2em] text-[#315CFF]">
+                    WEARCIRCUIT ACCOUNT
+                </p>
 
-            <div className="flex flex-col lg:flex-row lg:space-x-12">
-                <aside className="w-full max-w-xl lg:w-48">
-                    <nav
-                        className="flex flex-col space-y-1 space-x-0"
-                        aria-label="Settings"
-                    >
-                        {sidebarNavItems.map((item, index) => (
-                            <Button
-                                key={`${toUrl(item.href)}-${index}`}
-                                size="sm"
-                                variant="ghost"
-                                asChild
-                                className={cn('w-full justify-start', {
-                                    'bg-muted': isCurrentOrParentUrl(item.href),
-                                })}
-                            >
-                                <Link href={item.href}>
-                                    {item.icon && (
-                                        <item.icon className="h-4 w-4" />
-                                    )}
-                                    {item.title}
-                                </Link>
-                            </Button>
-                        ))}
-                    </nav>
-                </aside>
+                <h1 className="mt-2 text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+                    Account settings
+                </h1>
 
-                <Separator className="my-6 lg:hidden" />
-
-                <div className="flex-1 md:max-w-2xl">
-                    <section className="max-w-xl space-y-12">
-                        {children}
-                    </section>
-                </div>
+                <p className="mt-3 text-sm text-muted-foreground">
+                    Manage your personal information, security and experience.
+                </p>
             </div>
-        </div>
+
+            {/* Settings navigation */}
+            <div className="grid gap-3 md:grid-cols-3">
+                {sidebarNavItems.map((item, index) => {
+                    const active = isCurrentOrParentUrl(item.href);
+                    const Icon = item.icon;
+
+                    return (
+                        <Link
+                            key={`${toUrl(item.href)}-${index}`}
+                            href={item.href}
+                            aria-current={active ? 'page' : undefined}
+                            className={cn(
+                                'flex items-center gap-4 rounded-2xl border p-4 transition-colors',
+                                active
+                                    ? 'border-[#315CFF]/40 bg-[#315CFF]/10'
+                                    : 'border-border bg-card hover:bg-accent',
+                            )}
+                        >
+                            <div
+                                className={cn(
+                                    'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl',
+                                    active
+                                        ? 'bg-[#315CFF] text-white'
+                                        : 'bg-muted text-primary',
+                                )}
+                            >
+                                <Icon size={21} />
+                            </div>
+
+                            <div>
+                                <p className="font-bold text-foreground">
+                                    {item.title}
+                                </p>
+
+                                <p className="mt-1 text-xs text-muted-foreground">
+                                    {item.description}
+                                </p>
+                            </div>
+                        </Link>
+                    );
+                })}
+            </div>
+
+            {/* Settings page content */}
+            <section className="mt-7 rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-8">
+                {children}
+            </section>
+
+            {/* Footer */}
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">
+                <p className="text-xs text-muted-foreground">
+                    WEARCIRCUIT · Your wearable marketplace
+                </p>
+
+                <Link
+                    href="/dashboard"
+                    className="text-xs font-bold text-[#315CFF] hover:underline"
+                >
+                    Back to dashboard →
+                </Link>
+            </div>
+        </main>
     );
 }
