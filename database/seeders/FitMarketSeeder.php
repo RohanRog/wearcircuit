@@ -26,7 +26,7 @@ class FitMarketSeeder extends Seeder
         ];
 
         foreach ($sellers as &$seller) {
-            $seller['description'] = 'Fictional FitMarket demonstration seller.';
+            $seller['description'] = 'Fictional WEARCIRCUIT demonstration seller.';
             $seller['is_active'] = true;
             $seller['created_at'] = $now;
             $seller['updated_at'] = $now;
@@ -332,7 +332,7 @@ class FitMarketSeeder extends Seeder
                 'slug' => $product['slug'],
                 'category' => $product['category'],
                 'short_description' => $product['short_description'],
-                'description' => $product['short_description'].' This is fictional demonstration content created for FitMarket.',
+                'description' => $product['short_description'].' This is fictional demonstration content created for WEARCIRCUIT.',
                 'image_url' => null,
                 'is_featured' => $product['featured'],
                 'is_trending' => $product['trending'],
@@ -506,7 +506,7 @@ class FitMarketSeeder extends Seeder
         |--------------------------------------------------------------------------
         */
 
-        $this->command->info('FitMarket data seeded successfully!');
+        $this->command->info('WEARCIRCUIT data seeded successfully!');
         $this->command->info('Products: '.count($productRows));
         $this->command->info('Sellers: '.count($sellers));
         $this->command->info('Offers: '.count($offerRows));

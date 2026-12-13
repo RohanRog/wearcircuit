@@ -6,6 +6,12 @@ WEARCIRCUIT is a wearable-focused digital marketplace built with Laravel, React 
 
 The project demonstrates a full-stack marketplace experience, including product discovery, seller comparison, customer accounts, checkout and digital delivery.
 
+## Live Demo
+
+**Website:** https://wearcircuit-production.up.railway.app/
+
+The application is deployed on Railway and uses PostgreSQL for its production database.
+
 ## Features
 
 ### 1. Marketplace Homepage
@@ -14,6 +20,7 @@ The project demonstrates a full-stack marketplace experience, including product 
 - Featured products, trending products and deals
 - Product categories and discovery sections
 - Responsive marketplace interface
+- Data-driven homepage content
 
 ### 2. Product Catalogue and Search
 
@@ -68,24 +75,26 @@ The project demonstrates a full-stack marketplace experience, including product 
 
 ## Technology Stack
 
-| Area                 | Technologies                |
-| -------------------- | --------------------------- |
-| Frontend             | React, TypeScript           |
-| UI and Styling       | Tailwind CSS                |
-| Frontend Integration | Inertia.js                  |
-| Backend              | PHP, Laravel 13             |
-| Database             | SQLite                      |
-| Build Tooling        | Vite                        |
-| Testing              | Pest, Laravel Feature Tests |
+| Area                 | Technologies                                                |
+| -------------------- | ----------------------------------------------------------- |
+| Frontend             | React, TypeScript                                           |
+| UI and Styling       | Tailwind CSS                                                |
+| Frontend Integration | Inertia.js                                                  |
+| Backend              | PHP, Laravel 13                                             |
+| Database             | SQLite (local development), PostgreSQL (Railway production) |
+| Build Tooling        | Vite                                                        |
+| Testing              | Pest, Laravel Feature Tests                                 |
+| Deployment           | Railway                                                     |
+| Version Control      | Git, GitHub                                                 |
 
 ## Getting Started
 
 ### Requirements
 
-- PHP and required Laravel extensions
+- PHP 8.4.1 or later and required Laravel extensions
 - Composer
 - Node.js and npm
-- SQLite
+- SQLite for local development
 
 ### 1. Clone the repository
 
@@ -127,7 +136,21 @@ php artisan key:generate
 php artisan migrate
 ```
 
-### 5. Start the application
+### 5. Seed the demonstration data
+
+```powershell
+php artisan db:seed --class=FitMarketSeeder
+```
+
+This creates the sample catalogue, sellers, seller offers, wearable devices, compatibility records and homepage banners.
+
+### 6. Build the frontend
+
+```powershell
+npm run build
+```
+
+### 7. Start the application
 
 ```powershell
 composer run dev
@@ -136,6 +159,23 @@ composer run dev
 Open the local application:
 
 http://127.0.0.1:8000
+
+## Production Deployment
+
+The production application is deployed on Railway and connected to the public GitHub repository.
+
+The production environment uses PostgreSQL, while local development uses SQLite.
+
+For a fresh production database, run the migrations and seed the demonstration data:
+
+```bash
+php artisan migrate --force
+php artisan db:seed --class=FitMarketSeeder --force
+```
+
+The seed command is for initial database setup. It does not need to be run on every deployment.
+
+Production environment variables and credentials are configured in Railway and are not stored in the repository.
 
 ## Testing
 
@@ -151,7 +191,13 @@ Build the frontend for production:
 npm run build
 ```
 
-The latest verified local test run completed with **47 passing tests and 176 assertions**.
+Run the full project quality checks:
+
+```powershell
+composer ci:check
+```
+
+The latest verified local test run completed with **47 passing tests and 176 assertions**. The project quality checks also passed.
 
 ## Checkout Demonstration
 
@@ -168,10 +214,10 @@ The checkout flow includes:
 
 **No real payment is processed.** Generated activation codes are sample data and are not genuine commercial product licences.
 
-Product listings, seller information, ratings, compatibility records and generated activation codes are demonstration content.
+Product listings, seller information, ratings, compatibility records and generated activation codes are fictional demonstration content. Compatibility records are not manufacturer guarantees.
 
 ## Project Purpose
 
 WEARCIRCUIT demonstrates the development of a full-stack digital marketplace with a focus on wearable technology, product compatibility, seller comparison and digital product delivery.
 
-The project combines a React and TypeScript frontend with a Laravel backend and SQLite database.
+The project combines a React and TypeScript frontend with a Laravel backend, SQLite for local development and PostgreSQL for production.
